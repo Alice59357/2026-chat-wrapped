@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F5F7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>2026 聊天年度报告 · Chat Wrapped</title>
+  <style>
+/* ==========================================================================
+   2026 Chat Year-in-Review — Apple-Style Light Aesthetic
+   Clean #F5F5F7 canvas · Frosted white glass · #0071E3 Apple Blue · WCAG AA+
+   Mobile-first (390x844) & Desktop-gorgeous · Zero external CDN dependencies
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #f5f5f7;
+  --bg-elevated: #fbfbfd;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f9f9fb;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-medium: rgba(0, 0, 0, 0.11);
+  --border-accent: rgba(0, 113, 227, 0.24);
+
+  --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-float: 0 24px 64px rgba(0, 0, 0, 0.09), 0 2px 10px rgba(0, 0, 0, 0.04);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #515154;
+  --text-muted: #6e6e73;
+
+  --accent-vermilion: #0071e3;     /* Primary Apple Blue */
+  --accent-amber: #ff9500;         /* Apple Orange */
+  --accent-jade: #248a3d;          /* Apple Green (accessible on white) */
+  --accent-terracotta: #ff375f;    /* Apple Coral/Pink */
+  --accent-cream: #1d1d1f;         /* High-contrast display ink */
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.mode-story {
+  overflow: hidden;
+  touch-action: pan-x pan-y;
+}
+
+body.mode-dashboard {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Very subtle tactile texture */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.014;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Soft Apple-style pastel ambient glow */
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.9s var(--ease-out-expo);
+  background: radial-gradient(circle at 80% 12%, rgba(0, 113, 227, 0.09), transparent 52%),
+              radial-gradient(circle at 12% 88%, rgba(255, 149, 0, 0.07), transparent 55%);
+}
+
+/* ==========================================================================
+   Top Navigation Bar (Frosted Light Glass, Safe-Area Aware)
+   ========================================================================== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: calc(var(--safe-top) + 10px) 16px 10px;
+  background: rgba(245, 245, 247, 0.84);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.top-bar-inner {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+body.mode-dashboard .top-bar {
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.mode-dashboard .top-bar-inner {
+  max-width: 1040px;
+}
+
+/* Story progress segments */
+.progress-track {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: 3.5px;
+}
+
+body.mode-dashboard .progress-track {
+  display: none;
+}
+
+.progress-seg {
+  flex: 1;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-seg-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--text-primary);
+  border-radius: 99px;
+  transition: width 0.45s var(--ease-out-expo);
+}
+
+.progress-seg.done .progress-seg-fill {
+  width: 100%;
+  background: rgba(29, 29, 31, 0.36);
+}
+
+.progress-seg.active .progress-seg-fill {
+  width: 100%;
+  background: var(--accent-vermilion);
+}
+
+/* Top bar controls */
+.top-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-vermilion);
+  box-shadow: 0 0 8px rgba(0, 113, 227, 0.45);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-btn {
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pill-btn:hover {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.pill-btn:active {
+  transform: scale(0.96);
+}
+
+.pill-btn.active {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #ffffff;
+}
+
+.pill-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Story Mode Stage (Mobile-first 390x844, Desktop Centered Frame)
+   ========================================================================== */
+#story-stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+body.mode-dashboard #story-stage {
+  display: none;
+}
+
+.story-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  body.mode-story {
+    background: #ededf2;
+  }
+  .story-viewport {
+    height: min(860px, calc(100dvh - 36px));
+    max-width: 430px;
+    border-radius: 30px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: var(--bg-canvas);
+    box-shadow: var(--shadow-float);
+  }
+  body.mode-story .top-bar {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 428px;
+    border-radius: 29px 29px 0 0;
+    top: max(19px, calc((100dvh - min(860px, calc(100dvh - 36px))) / 2 + 1px));
+  }
+}
+
+.story-slide {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--safe-top) + 74px) 20px calc(var(--safe-bottom) + 96px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  pointer-events: none;
+  transition: opacity 0.48s var(--ease-out-expo), transform 0.56s var(--ease-out-expo);
+}
+
+.story-slide::-webkit-scrollbar {
+  display: none;
+}
+
+.story-slide.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.story-slide.exit-up {
+  opacity: 0;
+  transform: translateY(-28px) scale(0.985);
+}
+
+/* Bottom story nav (Frosted Light Glass) */
+.story-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 12px 18px calc(var(--safe-bottom) + 14px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  pointer-events: auto;
+}
+
+body.mode-dashboard .story-nav {
+  display: none;
+}
+
+.story-nav-inner {
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+  .story-nav {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 428px;
+    border-radius: 0 0 29px 29px;
+    bottom: max(19px, calc((100dvh - min(860px, calc(100dvh - 36px))) / 2 + 1px));
+  }
+  .story-nav-inner {
+    max-width: 428px;
+    padding: 0 4px;
+  }
+}
+
+.nav-btn {
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  color: var(--text-primary);
+  border-radius: var(--radius-pill);
+  height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav-btn.primary {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 113, 227, 0.25);
+}
+
+.nav-btn.primary:hover:not(:disabled) {
+  background: #0077ed;
+}
+
+.chapter-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Desktop side arrows */
+.desktop-arrow {
+  display: none;
+}
+
+@media (min-width: 820px) {
+  .desktop-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 55;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    color: var(--text-primary);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .desktop-arrow:hover:not(:disabled) {
+    background: #ffffff;
+    transform: translateY(-50%) scale(1.05);
+  }
+  .desktop-arrow:disabled {
+    opacity: 0.28;
+    cursor: default;
+  }
+  .desktop-arrow.prev { left: max(20px, calc(50% - 285px)); }
+  .desktop-arrow.next { right: max(20px, calc(50% - 285px)); }
+  body.mode-dashboard .desktop-arrow { display: none; }
+}
+
+/* ==========================================================================
+   Apple-Inspired Typography & Cards
+   ========================================================================== */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-vermilion);
+  margin-bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-vermilion);
+  opacity: 0.8;
+}
+
+.chapter-title {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  line-height: 1.22;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.chapter-lead {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+
+.card + .card {
+  margin-top: 10px;
+}
+
+.card-accent {
+  background: linear-gradient(150deg, rgba(0, 113, 227, 0.065), #ffffff 62%);
+  border-color: rgba(0, 113, 227, 0.18);
+}
+
+.card-amber {
+  background: linear-gradient(150deg, rgba(255, 149, 0, 0.08), #ffffff 62%);
+  border-color: rgba(255, 149, 0, 0.22);
+}
+
+.card-jade {
+  background: linear-gradient(150deg, rgba(52, 199, 89, 0.08), #ffffff 62%);
+  border-color: rgba(52, 199, 89, 0.22);
+}
+
+.stat-hero {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+}
+
+.stat-unit {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+
+.stat-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mini-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.mini-stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.mini-stat-val {
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 4.1vw, 18px);
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-stat-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Chapter 1: Cover Screen
+   ========================================================================== */
+.cover-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 0 6px;
+}
+
+.cover-issue {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 8px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.cover-center {
+  margin: auto 0;
+  padding: 20px 0;
+}
+
+.cover-year {
+  font-family: var(--font-serif);
+  font-size: 80px;
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.cover-year span {
+  background: linear-gradient(135deg, #0071e3, #5856d6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 31px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.cover-subtitle {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 330px;
+}
+
+.cover-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 7px 13px;
+  border: 1px solid rgba(0, 113, 227, 0.2);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-vermilion);
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.cta-start {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: var(--accent-vermilion);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 15px 20px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(0, 113, 227, 0.26);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cta-start:hover {
+  background: #0077ed;
+}
+
+.cta-start:active {
+  transform: scale(0.98);
+}
+
+.cover-hint {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   Balance Bar & Breakdown Bar
+   ========================================================================== */
+.balance-bar-wrap {
+  margin-top: 12px;
+}
+
+.balance-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.balance-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: flex;
+  gap: 2px;
+}
+
+.balance-sent {
+  height: 100%;
+  background: var(--accent-vermilion);
+  border-radius: 99px 0 0 99px;
+  transition: width 0.8s var(--ease-out-expo);
+}
+
+.balance-recv {
+  height: 100%;
+  background: var(--accent-amber);
+  border-radius: 0 99px 99px 0;
+  transition: width 0.8s var(--ease-out-expo);
+}
+
+/* Message Type Breakdown */
+.type-stack {
+  display: flex;
+  height: 11px;
+  border-radius: 99px;
+  overflow: hidden;
+  gap: 2px;
+  margin: 10px 0 14px;
+}
+
+.type-seg {
+  height: 100%;
+  transition: width 0.7s var(--ease-out-expo);
+}
+
+.type-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.type-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg-canvas);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  font-size: 12.5px;
+}
+
+.type-item-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.type-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.type-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Interactive 24-Hour Radial Clock
+   ========================================================================== */
+.clock-card {
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.clock-svg {
+  width: 100%;
+  max-width: 248px;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+}
+
+.clock-bar {
+  cursor: pointer;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.clock-bar:hover {
+  opacity: 0.95;
+}
+
+.clock-inspector {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.clock-hour-badge {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-vermilion);
+}
+
+.clock-mood {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.clock-count {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Chapter 5: Mystery #1 Contact Reveal Card
+   ========================================================================== */
+.reveal-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0, 113, 227, 0.18);
+  background: linear-gradient(155deg, #ffffff 0%, #f5f7fc 65%, #ffffff 100%);
+  box-shadow: var(--shadow-card);
+  padding: 22px 18px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.reveal-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.reveal-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  background: linear-gradient(135deg, #0071e3, #5856d6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 113, 227, 0.28);
+  transition: filter 0.5s ease, transform 0.5s var(--ease-spring);
+}
+
+.reveal-card:not(.revealed) .reveal-avatar {
+  filter: blur(10px);
+  transform: scale(0.92);
+}
+
+.reveal-name {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  transition: filter 0.5s ease, opacity 0.4s ease;
+}
+
+.reveal-card:not(.revealed) .reveal-name {
+  filter: blur(12px);
+  user-select: none;
+}
+
+.reveal-clues {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+
+.clue-chip {
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: var(--text-secondary);
+}
+
+.reveal-btn {
+  appearance: none;
+  border: none;
+  background: var(--accent-vermilion);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 26px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 113, 227, 0.28);
+  transition: transform 0.2s ease, opacity 0.3s ease;
+  position: relative;
+  z-index: 6;
+}
+
+.reveal-btn:active {
+  transform: scale(0.96);
+}
+
+.reveal-card.revealed .reveal-btn {
+  display: none;
+}
+
+.reveal-details {
+  display: none;
+  margin-top: 14px;
+  text-align: left;
+  animation: fadeUp 0.5s var(--ease-out-expo) forwards;
+}
+
+.reveal-card.revealed .reveal-details {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Top Contacts & Top Groups Switcher (iOS Segmented Control)
+   ========================================================================== */
+.seg-tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  margin-bottom: 12px;
+}
+
+.seg-tab {
+  flex: 1;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 10px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.seg-tab.active {
+  background: #ffffff;
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rank-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.025);
+}
+
+.rank-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rank-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.rank-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.rank-item:nth-child(1) .rank-num {
+  background: rgba(0, 113, 227, 0.12);
+  color: #0071e3;
+}
+
+.rank-item:nth-child(2) .rank-num {
+  background: rgba(255, 149, 0, 0.14);
+  color: #c97200;
+}
+
+.rank-item:nth-child(3) .rank-num {
+  background: rgba(52, 199, 89, 0.14);
+  color: #1f7a36;
+}
+
+.rank-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rank-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.rank-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.rank-bar-bg {
+  width: 100%;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 99px;
+  overflow: hidden;
+  display: flex;
+}
+
+.rank-bar-sent {
+  height: 100%;
+  background: var(--accent-vermilion);
+}
+
+.rank-bar-recv {
+  height: 100%;
+  background: var(--accent-amber);
+}
+
+/* ==========================================================================
+   Word Cloud & Catchphrase Bubbles
+   ========================================================================== */
+.bubble-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.word-bubble {
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  border-radius: var(--radius-pill);
+  padding: 6px 13px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.22s var(--ease-spring);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.word-bubble.tier-1 {
+  font-size: 16px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-color: rgba(0, 113, 227, 0.25);
+  background: rgba(0, 113, 227, 0.1);
+  color: #005bb5;
+}
+
+.word-bubble.tier-2 {
+  font-size: 14px;
+  font-weight: 600;
+  border-color: rgba(255, 149, 0, 0.25);
+  background: rgba(255, 149, 0, 0.1);
+  color: #b25c00;
+}
+
+.word-bubble.tier-3 {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.word-bubble:hover, .word-bubble.selected {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--accent-vermilion);
+  background: var(--accent-vermilion);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 113, 227, 0.22);
+}
+
+.word-detail-box {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   12-Month Trend Chart & Memory Card
+   ========================================================================== */
+.month-chart-svg {
+  width: 100%;
+  height: 150px;
+  overflow: visible;
+  display: block;
+}
+
+.month-bar-group {
+  cursor: pointer;
+}
+
+.month-bar-rect {
+  transition: fill 0.2s ease, opacity 0.2s ease;
+}
+
+.month-pills {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.month-pill {
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.month-pill.active {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.month-memory-card {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid rgba(0, 113, 227, 0.16);
+  box-shadow: var(--shadow-card);
+}
+
+.month-memory-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.month-memory-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.month-memory-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-vermilion);
+}
+
+.month-memory-quote {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 2.5px solid var(--accent-vermilion);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Persona Card & Poster Actions
+   ========================================================================== */
+.persona-card {
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  background: linear-gradient(155deg, #ffffff 0%, #f3f7fe 58%, #ffffff 100%);
+  border: 1px solid rgba(0, 113, 227, 0.2);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.persona-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-vermilion);
+  background: rgba(0, 113, 227, 0.08);
+  border: 1px solid rgba(0, 113, 227, 0.18);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
+}
+
+.persona-title {
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.persona-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.trait-tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 113, 227, 0.09);
+  border: 1px solid rgba(0, 113, 227, 0.2);
+  color: #005bb5;
+}
+
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.btn-secondary {
+  width: 100%;
+  appearance: none;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: background 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: #f5f5f7;
+}
+
+/* ==========================================================================
+   Dashboard / Explore Mode (Responsive Bento Grid)
+   ========================================================================== */
+#dashboard-stage {
+  display: none;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(var(--safe-top) + 76px) 16px calc(var(--safe-bottom) + 48px);
+}
+
+body.mode-dashboard #dashboard-stage {
+  display: block;
+}
+
+.dash-hero {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .dash-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .dash-span-2 {
+    grid-column: span 2;
+  }
+}
+
+.dash-section-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ==========================================================================
+   Poster Modal (Light Apple Sheet)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 390px;
+  max-height: 92dvh;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  appearance: none;
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-secondary);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.poster-preview-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: var(--bg-canvas);
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.poster-preview-wrap img,
+.poster-preview-wrap canvas {
+  max-width: 100%;
+  max-height: 58dvh;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+  display: block;
+}
+
+/* ==========================================================================
+   Quarterly Topic Strip, Echoes Quote Slips, Persona Dimensions
+   ========================================================================== */
+.quarter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quarter-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+  box-shadow: var(--shadow-card);
+}
+
+.quarter-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.quarter-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #005bb5;
+  background: rgba(0, 113, 227, 0.1);
+  padding: 1px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.quarter-theme {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.quarter-note {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Echoes quote slips */
+.echo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.echo-slip {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-left: 3.5px solid var(--accent-vermilion);
+  border-radius: 14px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.echo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.echo-meta > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.echo-tag {
+  color: var(--accent-vermilion);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.echo-quote {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.echo-note {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Persona dimensions */
+.dim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dim-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.dim-label {
+  width: 66px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.dim-track {
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.dim-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #0071e3, #5856d6);
+}
+
+.dim-score {
+  width: 28px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.catchphrase-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.catch-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(52, 199, 89, 0.11);
+  border: 1px solid rgba(52, 199, 89, 0.26);
+  color: #1b6e30;
+}
+
+/* Utility */
+.text-amber { color: #c46b00; }
+.text-vermilion { color: #0071e3; }
+.text-jade { color: #1f7a36; }
+.text-muted { color: var(--text-muted); }
+.text-sm { font-size: 12.5px; }
+.mt-2 { margin-top: 8px; }
+.mt-3 { margin-top: 12px; }
+.privacy-masked {
+  letter-spacing: 0.02em;
+}
+
+  </style>
+</head>
+<body class="mode-story">
+  <div class="ambient-glow" id="ambient-glow"></div>
+  <div class="grain-overlay"></div>
+
+  <!-- Fixed Top Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="progress-track" id="progress-track"></div>
+      <div class="top-controls">
+        <div class="brand-tag">
+          <span class="brand-dot"></span>
+          <span>2026 年度志</span>
+        </div>
+        <div class="top-actions">
+          <button class="pill-btn" id="btn-privacy-toggle" type="button" title="隐藏真实联系人与群聊名称">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>隐私模式</span>
+          </button>
+          <button class="pill-btn" id="btn-mode-toggle" type="button" title="切换故事沉浸版 / 数据全景版">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>数据全景版</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Story Mode Stage -->
+  <main id="story-stage">
+    <button class="desktop-arrow prev" id="desk-prev" type="button" aria-label="上一章">←</button>
+    <div class="story-viewport" id="story-viewport">
+      <div id="story-slides"></div>
+    </div>
+    <button class="desktop-arrow next" id="desk-next" type="button" aria-label="下一章">→</button>
+  </main>
+
+  <!-- Story Mode Bottom Navigation -->
+  <nav class="story-nav" aria-label="章节导航">
+    <div class="story-nav-inner">
+      <button class="nav-btn" id="btn-prev" type="button">← 上一章</button>
+      <span class="chapter-counter" id="chapter-counter">01 / 09</span>
+      <button class="nav-btn primary" id="btn-next" type="button">下一章 →</button>
+    </div>
+  </nav>
+
+  <!-- Explorer Dashboard Mode -->
+  <section id="dashboard-stage" aria-label="2026 数据全景看板"></section>
+
+  <!-- Shareable 9:16 Poster Modal -->
+  <div class="modal-backdrop" id="poster-modal" role="dialog" aria-modal="true" aria-label="年度总结海报预览">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">2026 年度总结海报 (9:16)</div>
+        <button class="modal-close" id="btn-close-modal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="poster-preview-wrap">
+        <canvas id="poster-canvas"></canvas>
+      </div>
+      <button class="cta-start" id="btn-download-poster" type="button">保存年度总结海报 (PNG)</button>
+      <div class="text-sm text-muted" style="text-align:center;">提示：iPhone 也可长按海报图片直接存储到相册</div>
+    </div>
+  </div>
+
+  <script>
+window.__WRAPPED_STATS__ = {"meta":{"year":2026,"user_name":"陈瑶","date_range":{"start":"2026-01-01","end":"2026-12-23","total_days":357},"generated_at":"2026-12-23 14:25:56+08:00","data_source":"WeChat 4.x local SQLCipher (read-only)"},"overview":{"total_messages":295879,"sent_messages":35065,"received_messages":260814,"dm_messages":54523,"group_messages":239306,"filehelper_messages":2050,"total_chars":7665578,"sent_chars":969868,"active_days":357,"user_sent_active_days":357,"total_days_in_range":357,"longest_streak_days":357,"longest_streak_start":"2026-01-01","longest_streak_end":"2026-12-23","unique_contacts":1451,"unique_groups":288,"message_types":{"text":208019,"image":38428,"voice":2108,"emoji":7619,"video":2698,"link_card":27656,"system_other":9351}},"time":{"monthly_volume":[{"month":"2026-01","label":"1月","total":33253,"sent":3393,"received":29860,"dm_total":5976,"group_total":26968,"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1958,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":10255},{"month":"2026-02","label":"2月","total":24960,"sent":2565,"received":22395,"dm_total":5566,"group_total":19226,"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":2792,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":6191},{"month":"2026-03","label":"3月","total":32019,"sent":3191,"received":28828,"dm_total":5573,"group_total":26319,"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1834,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":7463},{"month":"2026-04","label":"4月","total":29462,"sent":3762,"received":25700,"dm_total":7146,"group_total":22065,"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1672,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":6243},{"month":"2026-05","label":"5月","total":29312,"sent":3494,"received":25818,"dm_total":4232,"group_total":24836,"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1217,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":5504},{"month":"2026-06","label":"6月","total":27119,"sent":3013,"received":24106,"dm_total":3630,"group_total":23348,"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":843,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":5237},{"month":"2026-07","label":"7月","total":26524,"sent":2875,"received":23649,"dm_total":4068,"group_total":22284,"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1700,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":6751},{"month":"2026-08","label":"8月","total":20548,"sent":3081,"received":17467,"dm_total":4521,"group_total":15939,"top_contact":"陈宇凌","top_contact_masked":"好友 E","top_contact_count":947,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":4577},{"month":"2026-09","label":"9月","total":21269,"sent":2709,"received":18560,"dm_total":3586,"group_total":17546,"top_contact":"朱文森（黑小喵）","top_contact_masked":"好友 K","top_contact_count":459,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":5420},{"month":"2026-10","label":"10月","total":19604,"sent":2890,"received":16714,"dm_total":3871,"group_total":15544,"top_contact":"阎帅","top_contact_masked":"好友 C","top_contact_count":503,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":3749},{"month":"2026-11","label":"11月","total":16958,"sent":2253,"received":14705,"dm_total":3700,"group_total":13150,"top_contact":"Sekiro","top_contact_masked":"某位好友","top_contact_count":254,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":3136},{"month":"2026-12","label":"12月","total":14851,"sent":1839,"received":13012,"dm_total":2654,"group_total":12081,"top_contact":"777vp","top_contact_masked":"好友 F","top_contact_count":845,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":2240}],"weekday_distribution":[{"weekday":1,"label":"周一","total":45015,"sent":5431,"received":39584},{"weekday":2,"label":"周二","total":47518,"sent":5666,"received":41852},{"weekday":3,"label":"周三","total":46772,"sent":5429,"received":41343},{"weekday":4,"label":"周四","total":46027,"sent":4955,"received":41072},{"weekday":5,"label":"周五","total":45808,"sent":4923,"received":40885},{"weekday":6,"label":"周六","total":33568,"sent":4259,"received":29309},{"weekday":7,"label":"周日","total":31171,"sent":4402,"received":26769}],"hourly_distribution":[{"hour":0,"label":"00:00","total":6309,"sent":1259,"received":5050},{"hour":1,"label":"01:00","total":2230,"sent":381,"received":1849},{"hour":2,"label":"02:00","total":775,"sent":81,"received":694},{"hour":3,"label":"03:00","total":365,"sent":74,"received":291},{"hour":4,"label":"04:00","total":328,"sent":85,"received":243},{"hour":5,"label":"05:00","total":398,"sent":113,"received":285},{"hour":6,"label":"06:00","total":1107,"sent":100,"received":1007},{"hour":7,"label":"07:00","total":2673,"sent":168,"received":2505},{"hour":8,"label":"08:00","total":8441,"sent":645,"received":7796},{"hour":9,"label":"09:00","total":16343,"sent":1372,"received":14971},{"hour":10,"label":"10:00","total":21449,"sent":1977,"received":19472},{"hour":11,"label":"11:00","total":23373,"sent":2396,"received":20977},{"hour":12,"label":"12:00","total":18514,"sent":2014,"received":16500},{"hour":13,"label":"13:00","total":15946,"sent":1931,"received":14015},{"hour":14,"label":"14:00","total":19683,"sent":2103,"received":17580},{"hour":15,"label":"15:00","total":20196,"sent":2316,"received":17880},{"hour":16,"label":"16:00","total":21052,"sent":2355,"received":18697},{"hour":17,"label":"17:00","total":19857,"sent":2305,"received":17552},{"hour":18,"label":"18:00","total":18306,"sent":2055,"received":16251},{"hour":19,"label":"19:00","total":18447,"sent":1939,"received":16508},{"hour":20,"label":"20:00","total":15568,"sent":2103,"received":13465},{"hour":21,"label":"21:00","total":14929,"sent":2343,"received":12586},{"hour":22,"label":"22:00","total":17867,"sent":2563,"received":15304},{"hour":23,"label":"23:00","total":11723,"sent":2387,"received":9336}],"peak_day":{"date":"2026-01-15","total":1866,"sent":131,"received":1735,"top_talker":"VIP 1群|一支烟花社区","top_talker_masked":"高频群 #1","top_talker_count":670,"peak_sent_day":{"date":"2026-07-06","sent":296,"total":1702,"top_talker":"VIP 1群|一支烟花社区","top_talker_masked":"高频群 #1"}},"latest_night_message":{"date":"2026-07-04","time":"04:54","talker":"张浩川","talker_masked":"好友 A","is_group":false,"snippet":"🤔ai的性格设计也蛮重要的，我之前看一个采访，就是 Anthropic 就是专门设计 AI 性格的那个人，他是哲学背景出身，他对这件事情的思考啊什么的"},"earliest_morning_message":{"date":"2026-06-30","time":"05:13","talker":"瑶瑶AI版、Louis等人的群聊","talker_masked":"某位群聊","is_group":true,"snippet":"@瑶瑶（有时是本人有时是助理） 自我介绍一下呢"}},"people":{"top_contacts":[{"rank":1,"name":"张浩川","masked_name":"好友 A","total":12753,"sent":5339,"received":7414,"sent_ratio":0.4186,"chars":159894,"active_days":231,"peak_month":"2026-02","top_hour":23,"first_date":"2026-01-05","last_date":"2026-12-03"},{"rank":2,"name":"mike","masked_name":"好友 B","total":2594,"sent":1200,"received":1394,"sent_ratio":0.4626,"chars":33215,"active_days":175,"peak_month":"2026-04","top_hour":11,"first_date":"2026-01-01","last_date":"2026-12-22"},{"rank":3,"name":"阎帅","masked_name":"好友 C","total":1313,"sent":532,"received":781,"sent_ratio":0.4052,"chars":9668,"active_days":81,"peak_month":"2026-10","top_hour":22,"first_date":"2026-01-06","last_date":"2026-11-27"},{"rank":4,"name":"老孟erika","masked_name":"好友 D","total":1250,"sent":551,"received":699,"sent_ratio":0.4408,"chars":17095,"active_days":40,"peak_month":"2026-01","top_hour":22,"first_date":"2026-01-02","last_date":"2026-10-17"},{"rank":5,"name":"陈宇凌","masked_name":"好友 E","total":1106,"sent":498,"received":608,"sent_ratio":0.4503,"chars":18144,"active_days":31,"peak_month":"2026-08","top_hour":16,"first_date":"2026-08-13","last_date":"2026-12-19"},{"rank":6,"name":"777vp","masked_name":"好友 F","total":949,"sent":295,"received":654,"sent_ratio":0.3109,"chars":4697,"active_days":25,"peak_month":"2026-12","top_hour":0,"first_date":"2026-11-25","last_date":"2026-12-23"},{"rank":7,"name":"妈妈","masked_name":"好友 G","total":939,"sent":345,"received":594,"sent_ratio":0.3674,"chars":8280,"active_days":113,"peak_month":"2026-01","top_hour":21,"first_date":"2026-01-01","last_date":"2026-12-14"},{"rank":8,"name":"Vicky","masked_name":"好友 H","total":884,"sent":390,"received":494,"sent_ratio":0.4412,"chars":15979,"active_days":121,"peak_month":"2026-04","top_hour":12,"first_date":"2026-01-05","last_date":"2026-12-16"},{"rank":9,"name":"倩文","masked_name":"好友 I","total":875,"sent":370,"received":505,"sent_ratio":0.4229,"chars":14705,"active_days":46,"peak_month":"2026-09","top_hour":23,"first_date":"2026-08-24","last_date":"2026-11-17"},{"rank":10,"name":"栋哥【装企高客单获客IP+Ai化】","masked_name":"好友 J","total":731,"sent":256,"received":475,"sent_ratio":0.3502,"chars":9263,"active_days":42,"peak_month":"2026-01","top_hour":11,"first_date":"2026-01-03","last_date":"2026-12-05"},{"rank":11,"name":"朱文森（黑小喵）","masked_name":"好友 K","total":701,"sent":292,"received":409,"sent_ratio":0.4165,"chars":16155,"active_days":28,"peak_month":"2026-09","top_hour":23,"first_date":"2026-08-25","last_date":"2026-11-23"},{"rank":12,"name":"金一","masked_name":"好友 L","total":577,"sent":246,"received":331,"sent_ratio":0.4263,"chars":23744,"active_days":41,"peak_month":"2026-04","top_hour":22,"first_date":"2026-01-05","last_date":"2026-11-09"},{"rank":13,"name":"Phil","masked_name":"好友 M","total":567,"sent":198,"received":369,"sent_ratio":0.3492,"chars":4077,"active_days":15,"peak_month":"2026-01","top_hour":21,"first_date":"2026-01-01","last_date":"2026-01-19"},{"rank":14,"name":"胡嘉明","masked_name":"好友 N","total":563,"sent":226,"received":337,"sent_ratio":0.4014,"chars":7990,"active_days":32,"peak_month":"2026-01","top_hour":21,"first_date":"2026-01-02","last_date":"2026-12-06"},{"rank":15,"name":"然然#自然流","masked_name":"好友 O","total":516,"sent":236,"received":280,"sent_ratio":0.4574,"chars":9267,"active_days":76,"peak_month":"2026-02","top_hour":10,"first_date":"2026-01-03","last_date":"2026-12-17"}],"top_groups":[{"rank":1,"name":"VIP 1群|一支烟花社区","masked_name":"高频群 #1","total":66766,"sent":1,"received":66765,"sent_ratio":0.0,"active_days":357,"peak_month":"2026-01","first_date":"2026-01-01","last_date":"2026-12-23"},{"rank":2,"name":"抗衰干货交流群18","masked_name":"高频群 #2","total":16868,"sent":11,"received":16857,"sent_ratio":0.0007,"active_days":305,"peak_month":"2026-03","first_date":"2026-01-11","last_date":"2026-12-23"},{"rank":3,"name":"1024 全栈开发社群","masked_name":"高频群 #3","total":14457,"sent":0,"received":14457,"sent_ratio":0.0,"active_days":314,"peak_month":"2026-01","first_date":"2026-01-01","last_date":"2026-12-21"},{"rank":4,"name":"自然流","masked_name":"高频群 #4","total":10893,"sent":3246,"received":7647,"sent_ratio":0.298,"active_days":327,"peak_month":"2026-05","first_date":"2026-01-01","last_date":"2026-12-23"},{"rank":5,"name":"自然流【Token变现．AI共创群】","masked_name":"高频群 #5","total":9207,"sent":2515,"received":6692,"sent_ratio":0.2732,"active_days":261,"peak_month":"2026-05","first_date":"2026-03-23","last_date":"2026-12-23"},{"rank":6,"name":"刘思毅私董会 • Claude 成瘾群","masked_name":"高频群 #6","total":9016,"sent":1,"received":9015,"sent_ratio":0.0001,"active_days":154,"peak_month":"2026-07","first_date":"2026-05-02","last_date":"2026-12-13"},{"rank":7,"name":"🌈ĄĮ 为伴+销伴—体验群","masked_name":"高频群 #7","total":6256,"sent":4,"received":6252,"sent_ratio":0.0006,"active_days":171,"peak_month":"2026-04","first_date":"2026-03-28","last_date":"2026-12-22"},{"rank":8,"name":"瑶瑶AI版、icy、然然#自然流等人的群聊","masked_name":"高频群 #8","total":5483,"sent":858,"received":4625,"sent_ratio":0.1565,"active_days":103,"peak_month":"2026-06","first_date":"2026-05-24","last_date":"2026-09-08"},{"rank":9,"name":"JEDI、杜己渡人（心印）、瑶瑶AI版等人的群聊","masked_name":"高频群 #9","total":5071,"sent":769,"received":4302,"sent_ratio":0.1516,"active_days":88,"peak_month":"2026-05","first_date":"2026-05-06","last_date":"2026-08-05"},{"rank":10,"name":"大米短视频爆单俱乐部🔥","masked_name":"高频群 #10","total":4715,"sent":0,"received":4715,"sent_ratio":0.0,"active_days":190,"peak_month":"2026-01","first_date":"2026-01-01","last_date":"2026-12-21"}],"filehelper":{"name":"文件传输助手","total":2050,"sent":2050,"received":0,"text_count":1596,"image_count":108,"link_count":326,"video_count":3,"active_days":338,"peak_month":"2026-01","first_date":"2026-01-01","last_date":"2026-12-22"}},"language":{"top_keywords":[{"word":"AI","count":7913,"user_count":3811},{"word":"产品","count":1869,"user_count":1126},{"word":"客户","count":1748,"user_count":1169},{"word":"工具","count":1321,"user_count":939},{"word":"Skill","count":1224,"user_count":1057},{"word":"Claude","count":990,"user_count":772},{"word":"文案","count":933,"user_count":768},{"word":"线下","count":858,"user_count":494},{"word":"Agent","count":851,"user_count":571},{"word":"方案","count":845,"user_count":565},{"word":"朋友","count":838,"user_count":367},{"word":"课程","count":749,"user_count":205},{"word":"IP","count":748,"user_count":350},{"word":"团队","count":727,"user_count":431},{"word":"价值","count":681,"user_count":378},{"word":"数据","count":673,"user_count":474},{"word":"会员","count":628,"user_count":107},{"word":"模型","count":625,"user_count":434},{"word":"大模型","count":618,"user_count":236},{"word":"飞书","count":616,"user_count":497},{"word":"流量","count":583,"user_count":206},{"word":"成都","count":579,"user_count":224},{"word":"智能体","count":562,"user_count":296},{"word":"提示词","count":533,"user_count":373},{"word":"销售","count":491,"user_count":340},{"word":"变现","count":489,"user_count":64},{"word":"学员","count":480,"user_count":107},{"word":"剪辑","count":475,"user_count":256},{"word":"抖音","count":472,"user_count":240},{"word":"知识库","count":442,"user_count":304},{"word":"交付","count":438,"user_count":282},{"word":"选题","count":437,"user_count":251},{"word":"目标","count":435,"user_count":367},{"word":"认知","count":422,"user_count":289},{"word":"老板","count":414,"user_count":208},{"word":"拆解","count":400,"user_count":130},{"word":"爆款","count":370,"user_count":21},{"word":"工作流","count":355,"user_count":259},{"word":"开发","count":354,"user_count":131},{"word":"转化","count":349,"user_count":210},{"word":"逻辑","count":348,"user_count":129},{"word":"腾讯会议","count":347,"user_count":14},{"word":"线上","count":341,"user_count":143},{"word":"品牌","count":341,"user_count":97},{"word":"短视频","count":338,"user_count":174},{"word":"定制","count":332,"user_count":220},{"word":"朋友圈","count":309,"user_count":108},{"word":"小红书","count":298,"user_count":153},{"word":"框架","count":284,"user_count":196},{"word":"赚钱","count":261,"user_count":113}],"catchphrases":[{"phrase":"直接","count":487},{"phrase":"好的","count":324},{"phrase":"其实","count":287},{"phrase":"收到","count":247},{"phrase":"OK","count":212},{"phrase":"哈哈哈","count":138},{"phrase":"可以","count":118},{"phrase":"我看看","count":93},{"phrase":"加油","count":53},{"phrase":"安排","count":36},{"phrase":"太好了","count":22},{"phrase":"牛逼","count":20}],"laughter_stats":{"user_laugh_messages":180,"total_laugh_messages":10089,"longest_laugh":"哈哈哈哈","longest_laugh_length":4,"longest_laugh_date":"2026-01-11"},"top_emojis":[{"emoji":"😯","count":96},{"emoji":"🤔","count":90},{"emoji":"🦌","count":68},{"emoji":"😮","count":66},{"emoji":"👍","count":50},{"emoji":"👉","count":36},{"emoji":"✅","count":35},{"emoji":"😂","count":21},{"emoji":"⚠","count":19},{"emoji":"🎯","count":19},{"emoji":"✓","count":19},{"emoji":"[拥抱]","count":15}]}};
+window.__WRAPPED_HIGHLIGHTS__ = {"meta":{"year":2026,"date_range":"2026-01-01 ~ 2026-12-23","privacy_filtered":true},"quarterly_topics":[{"quarter":"Q1","label":"第一季度 (1-3月)","total_messages":90232,"sent_messages":9149,"received_messages":81083,"top_contact":"张浩川","top_contact_masked":"好友 A","top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","distinctive_keywords":[{"word":"新年","count":139},{"word":"马年","count":64},{"word":"春节","count":74},{"word":"过年","count":46},{"word":"马到成功","count":19},{"word":"圆桌","count":16},{"word":"酒店","count":125},{"word":"拜年","count":14}]},{"quarter":"Q2","label":"第二季度 (4-6月)","total_messages":85893,"sent_messages":10269,"received_messages":75624,"top_contact":"张浩川","top_contact_masked":"好友 A","top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","distinctive_keywords":[{"word":"群响","count":123},{"word":"刘思毅","count":58},{"word":"五一","count":41},{"word":"端午","count":32},{"word":"西雅图","count":22},{"word":"操盘课","count":24},{"word":"爆品","count":70},{"word":"产品","count":706}]},{"quarter":"Q3","label":"第三季度 (7-9月)","total_messages":68341,"sent_messages":8665,"received_messages":59676,"top_contact":"张浩川","top_contact_masked":"好友 A","top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","distinctive_keywords":[{"word":"中秋","count":65},{"word":"巴厘岛","count":91},{"word":"精剪","count":52},{"word":"粗剪","count":70},{"word":"苹果电脑","count":75},{"word":"溯溪","count":17},{"word":"麦克风","count":22},{"word":"Skill","count":514}]},{"quarter":"Q4","label":"第四季度 (10-12月)","total_messages":51413,"sent_messages":6982,"received_messages":44431,"top_contact":"777vp","top_contact_masked":"好友 F","top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","distinctive_keywords":[{"word":"野心","count":50},{"word":"Gemini","count":46},{"word":"双十一","count":29},{"word":"效能","count":16},{"word":"Antigravity","count":23},{"word":"圣诞","count":11},{"word":"跨年","count":14},{"word":"ChatGPT","count":80}]}],"monthly_highlights":[{"month":"2026-01","label":"1月","total_messages":33253,"sent_messages":3393,"received_messages":29860,"peak_day":{"date":"2026-01-15","count":1866},"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1958,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":10255,"distinctive_keywords":["酒店","新年","Prompt","春节","投资","感冒"],"sample_quotes":[{"date":"2026-01-31","time":"00:26","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我觉得一个是实际的角色，另一个就是名义上的角色。那比如说，我们公司可能我是老板，那我们这个产品的负责人，人家也会觉得把这个事情当做是他的事情，然后他还会催我，比如说来协作做他的很多事情"},{"date":"2026-01-31","time":"00:25","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"还有就是一个事情必须要有一个领导者，不然就会像这样一样，前端和后端。大家都觉得说不是自己的事儿，就是你要让一个人来去做主，他来去负责整体的调度什么的"},{"date":"2026-01-06","time":"17:15","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"一般这种陪跑的客户，他都是已经有比较多粉丝量的博主，有自己完整的这种商业模式，有自己的产品。我们只是通过AI来帮他们把各个环节梳理放大"}]},{"month":"2026-02","label":"2月","total_messages":24960,"sent_messages":2565,"received_messages":22395,"peak_day":{"date":"2026-02-16","count":1441},"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":2792,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":6191,"distinctive_keywords":["马年","马到成功","过年","拜年","新年","春节"],"sample_quotes":[{"date":"2026-02-19","time":"23:05","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"后面我还复盘过，就是我们ADHD天生就比较缺乏多巴胺，所以你需要各种的刺激来去让你去寻找多巴胺。像是我上一段这种情绪的剧烈起伏，其实就能够制造很多这种内心的波动吧"},{"date":"2026-02-19","time":"23:40","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"第2位是那种原生家庭很好的，然后非常的温柔大气，内向，不争不抢。嗯，但是也有人评价说这个人太无聊了，但是我觉得他的内核还是蛮稳定的，就是看似内向，但是内核稳定"},{"date":"2026-02-14","time":"23:27","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我觉得，第一个就是各种群、各种圈子汇集的地方。 第二个就是这种，推荐或者是这种传统的招聘方式。 第三个，其实很多人也会选择做一个号，来吸引那些跟自己同频的人。"}]},{"month":"2026-03","label":"3月","total_messages":32019,"sent_messages":3191,"received_messages":28828,"peak_day":{"date":"2026-03-05","count":1602},"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1834,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":7463,"distinctive_keywords":["圆桌","OpenClaw","数据库","算力","情绪","文案"],"sample_quotes":[{"date":"2026-03-04","time":"20:50","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我刚刚看了一个视觉识别工具，可以自动回复微信，价格也挺便宜，主要是面向分销商的。我觉得我们可以搞一个，就在想能不能自己尝试开发一个。这可能是个非常复杂的项目，但我也想试一试。"},{"date":"2026-03-01","time":"10:34","talker":"然然#自然流","talker_masked":"好友 O","is_group":false,"text":"这个skill包含3个Agent： 然后第一个是文字转语音。 第二个是根据内容下载素材。 第三个是把视频合起来。这3个Agent其实是可以分开使用的，你可以只单独使用中间的"},{"date":"2026-03-05","time":"10:27","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"感谢各位老板支持！ 识流相关资料大家可以戳下方链接获取： 识流官网： 识流开放平台官网： 识流AI运营助手产品介绍： 识流开放平台介绍："}]},{"month":"2026-04","label":"4月","total_messages":29462,"sent_messages":3762,"received_messages":25700,"peak_day":{"date":"2026-04-15","count":1591},"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1672,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":6243,"distinctive_keywords":["五一","框架","答疑","OpenClaw","产品","生日"],"sample_quotes":[{"date":"2026-04-30","time":"10:32","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"我看罗福莉的采访，意识到我们做的5层其实在做的是agent的架构，哪如何设计一个好的架构其实有很多现成的可以参考，沿着这个思路做其实会更科学"},{"date":"2026-04-14","time":"23:09","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"刚刚刷了一些晶晶的东西，1、引流课卖了1.3w单，坚持专注的力量2、好久没有思考IP这件事了，IP绝对不是AI写点文案这么简单"},{"date":"2026-04-23","time":"21:05","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"今天fan的反应还挺好的，就是对于这些有一定的认知，又有很多自己的东西，又是这种智力劳动为主的人，这一套真的会让他们觉得很哇哦"}]},{"month":"2026-05","label":"5月","total_messages":29312,"sent_messages":3494,"received_messages":25818,"peak_day":{"date":"2026-05-27","count":1729},"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1217,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":5504,"distinctive_keywords":["订阅","五一","群响","播客","私董会","文案"],"sample_quotes":[{"date":"2026-05-19","time":"19:14","talker":"自然流","talker_masked":"高频群 #4","is_group":true,"text":"只让用户一句话来描述他是做什么的，然后会针对于他的回答，给他定制15个选择题。这样就既呃有一定的针对性，又不会让用户觉得说我要填很多信息，很麻烦。然后最后引导说1000块钱半个小时的咨询。"},{"date":"2026-05-27","time":"23:04","talker":"自然流","talker_masked":"高频群 #4","is_group":true,"text":"那个1分20秒的视频，其实讲只讲了一件事情，就是讲说老板们要让员工用CC或者是codex。你也没有说要怎么样用，也没有其他的信息压缩下来，他就只传达了这一个观点，但是花了1分20秒"},{"date":"2026-05-01","time":"22:53","talker":"自然流【Token变现．AI共创群】","talker_masked":"高频群 #5","is_group":true,"text":"就是大家现在都有意识说跟AI交互，上下文很重要这是第一层 第二层是要有自己高质量的上下文，我觉得这个是超过知识库的概念的 第三层是整个团队要有高质量的上下文+好的上下文共享方式"}]},{"month":"2026-06","label":"6月","total_messages":27119,"sent_messages":3013,"received_messages":24106,"peak_day":{"date":"2026-06-08","count":1334},"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":843,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":5237,"distinctive_keywords":["端午","操盘课","西雅图","刘思毅","爆品","群响"],"sample_quotes":[{"date":"2026-06-09","time":"12:26","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"我觉得这个产品我暂时不想做太重的运营， 小璐可以做的一件事是针对现有客户的转化， 不管是企业陪跑的转化， 还是根据需求设计新的产品。 感觉其中还是有大量需求不能被我们现有产品满足的。"},{"date":"2026-06-04","time":"22:46","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"之前有个游戏大概就是建造城市，就是你要很费劲地去收集各种原材料去建造那个城市。后面我搞了一个破解版，一两个小时就把这个城市建设到最豪华的状态，然后就觉得没意思了。"},{"date":"2026-06-13","time":"22:07","talker":"阎帅","talker_masked":"好友 C","is_group":false,"text":"我觉得这个是幸福的状态。如果你去体验了，你觉得很无聊了，那就是你〈就〉就这个状态也很无聊，就是你还有想要追求的，还有想要怎么样才能够达到的，是一个幸福的状态"}]},{"month":"2026-07","label":"7月","total_messages":26524,"sent_messages":2875,"received_messages":23649,"peak_day":{"date":"2026-07-06","count":1702},"top_contact":"张浩川","top_contact_masked":"好友 A","top_contact_count":1700,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":6751,"distinctive_keywords":["精剪","粗剪","麦克风","Workflow","抖音","Skill"],"sample_quotes":[{"date":"2026-07-13","time":"08:38","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"然后他有一栋非常美的别墅，租给别人了。然后那一家人好像是在办生日，还是办什么。然后我们一起在那边吃饭，第一道饭就是几片叶子"},{"date":"2026-07-27","time":"23:08","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我甚至觉得这是我成年之后少有的平静单身时光，没有谈恋爱，也没有想接触别人的想法"},{"date":"2026-07-21","time":"11:47","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我跟一些客户沟通，虽然我觉得他们年纪比我大一点，但是总的来说还是觉得是同龄人"}]},{"month":"2026-08","label":"8月","total_messages":20548,"sent_messages":3081,"received_messages":17467,"peak_day":{"date":"2026-08-13","count":1289},"top_contact":"陈宇凌","top_contact_masked":"好友 E","top_contact_count":947,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":4577,"distinctive_keywords":["苹果电脑","溯溪","巴厘岛","DeepSeek","读书","GitHub"],"sample_quotes":[{"date":"2026-08-15","time":"20:58","talker":"陈宇凌","talker_masked":"好友 E","is_group":false,"text":"我觉得老板最应该做的就是搭流程，做skill，因为你这些但凡做好了之后，它就可以一直给你生产这些东西"},{"date":"2026-08-17","time":"16:52","talker":"陈宇凌","talker_masked":"好友 E","is_group":false,"text":"我们也觉得，虽然IP利润高，但是不是能做大的模式"},{"date":"2026-08-27","time":"19:17","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"就是比较轻的，大多数环节用AI的方式"}]},{"month":"2026-09","label":"9月","total_messages":21269,"sent_messages":2709,"received_messages":18560,"peak_day":{"date":"2026-09-15","count":1111},"top_contact":"朱文森（黑小喵）","top_contact_masked":"好友 K","top_contact_count":459,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":5420,"distinctive_keywords":["中秋","国庆","体检","爸爸","增长","销冠"],"sample_quotes":[{"date":"2026-09-21","time":"16:56","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"整体我觉得挺好的，就是有一些可能是需要他们采购第三方工具，可能才能够实现。我不知道写在这里好不好"},{"date":"2026-09-23","time":"12:54","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"但是我觉得这个 skill 应该升级了，我还没有想好升级策略，这几天试一试。"},{"date":"2026-09-17","time":"17:39","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"我反而觉得现阶段真的研究AI如何用于IP孵化的业务，比搞fde好"}]},{"month":"2026-10","label":"10月","total_messages":19604,"sent_messages":2890,"received_messages":16714,"peak_day":{"date":"2026-10-12","count":1084},"top_contact":"阎帅","top_contact_masked":"好友 C","top_contact_count":503,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":3749,"distinctive_keywords":["野心","效能","崩溃","杠杆","多维表格","杭州"],"sample_quotes":[{"date":"2026-10-30","time":"21:00","talker":"阎帅","talker_masked":"好友 C","is_group":false,"text":"我在想，我还是手持拍，我觉得比录屏效果好"},{"date":"2026-10-18","time":"21:11","talker":"自然流【Token变现．AI共创群】","talker_masked":"高频群 #5","is_group":true,"text":"我今天用这个，我觉得它跟我用原生Claude差不多，还不用翻墙。但是每做一个任务，提一个问，就看到你的这个钱在减少的感觉不太好。虽然算下来，如果非重度用户的话，跟充套餐估计也差不多吧"},{"date":"2026-10-19","time":"21:24","talker":"自然流","talker_masked":"高频群 #4","is_group":true,"text":"我今天试了一下，我说我这个片子不精挑细选了。然后我就把今天接近两个小时的分享的素材给AI出了一条27分钟的长篇和20条1分钟左右的短片。这是我吃饭，6点去吃饭，然后9点过来看检查的"}]},{"month":"2026-11","label":"11月","total_messages":16958,"sent_messages":2253,"received_messages":14705,"peak_day":{"date":"2026-11-11","count":832},"top_contact":"Sekiro","top_contact_masked":"某位好友","top_contact_count":254,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":3136,"distinctive_keywords":["抽卡","双十一","Antigravity","Gemini","Cursor","健身"],"sample_quotes":[{"date":"2026-11-05","time":"23:58","talker":"Louissss","talker_masked":"某位好友","is_group":false,"text":"有时候我觉得，就是当你视角往上看一些阶的时候，比如说我们很多时候都会在想说，怎么样去定标准、定系统，给别人定什么证书。你就会发现，很多证书什么的，可能没有多大意义"},{"date":"2026-11-05","time":"23:58","talker":"Louissss","talker_masked":"某位好友","is_group":false,"text":"但是另一方面，我又很羡慕一些人为了一个一些固定的标准而去追求、努力、开心。因为有时候你没有边界的时候，反而不是很有脚踏实地努力的方向"},{"date":"2026-11-04","time":"10:28","talker":"栋哥【装企高客单获客IP+Ai化】","talker_masked":"好友 J","is_group":false,"text":"嗯，我觉得这些都是因为没有项目思维。这里的项目是指 AI 工程上的一些项目。你上次来的时候，我们讲到项目了吗"}]},{"month":"2026-12","label":"12月","total_messages":14851,"sent_messages":1839,"received_messages":13012,"peak_day":{"date":"2026-12-05","count":1564},"top_contact":"777vp","top_contact_masked":"好友 F","top_contact_count":845,"top_group":"VIP 1群|一支烟花社区","top_group_masked":"高频群 #1","top_group_count":2240,"distinctive_keywords":["圣诞","跨年","ChatGPT","Gemini","共创","Antigravity"],"sample_quotes":[{"date":"2026-12-05","time":"11:49","talker":"栋哥【装企高客单获客IP+Ai化】","talker_masked":"好友 J","is_group":false,"text":"你们觉得客户那边是什么问题呢？是操作步骤的问题，安装的各种东西环境的问题，还是什么呢"},{"date":"2026-12-05","time":"11:45","talker":"栋哥【装企高客单获客IP+Ai化】","talker_masked":"好友 J","is_group":false,"text":"持续我想想，你们觉得什么模式和频率好呢"},{"date":"2026-12-13","time":"00:17","talker":"自然流【Token变现．AI共创群】","talker_masked":"高频群 #5","is_group":true,"text":"很多新的东西出来，我都会试一试。我让 AI 试，其实就不怎么浪费时间。那可能有一半的，我都会觉得说，哇哦，这个可解决方案可能会比我之前的好很多，那我就采用"}]}],"memorable_quotes":[{"date":"2026-01-09","time":"19:22","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"现在用AI编程还是主要做一些demo，快速验证，真的要搞一个项目还是需要程序员"},{"date":"2026-01-27","time":"21:04","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"我跟AI聊了聊今天的这个问题，我觉得有些她的反馈不准确，可以重点看我提问的部分"},{"date":"2026-02-18","time":"01:17","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我以前都不是很经常回家，但是我最近这半年觉得说还是要跟父母拉近一些关系比较好"},{"date":"2026-02-22","time":"11:26","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"培养AI，AI的成长能力上限和速度都是很快的，但是人的上限的拔高是比较难的"},{"date":"2026-03-31","time":"11:11","talker":"金一","talker_masked":"好友 L","is_group":false,"text":"就是我觉得自从飞书开源cli之后配合claude code非常好用，大有可为"},{"date":"2026-04-20","time":"11:47","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我觉得他有句话说得很好，有时候要虚虚实实，虚实结合，这样实的事情也能顺带做好"},{"date":"2026-06-03","time":"22:17","talker":"Vicky","talker_masked":"好友 H","is_group":false,"text":"什么产品的线下？现在AI产品的线下吗？上一期的烘沃克还有小韩厂长都是金融的。"},{"date":"2026-07-21","time":"11:47","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我跟一些客户沟通，虽然我觉得他们年纪比我大一点，但是总的来说还是觉得是同龄人"},{"date":"2026-07-26","time":"11:01","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"最近我借丹娜的kimi账号，看她儿子用AI写的修仙小说，和以修仙为背景的游戏"},{"date":"2026-08-06","time":"22:34","talker":"张浩川","talker_masked":"好友 A","is_group":false,"text":"我发现我的脑子记不了复杂一点的舞蹈动作，是我的脑子有问题，还是他们都太厉害了"},{"date":"2026-09-23","time":"12:54","talker":"mike","talker_masked":"好友 B","is_group":false,"text":"但是我觉得这个 skill 应该升级了，我还没有想好升级策略，这几天试一试。"},{"date":"2026-10-17","time":"14:32","talker":"老罗","talker_masked":"某位好友","is_group":false,"text":"我们的业务是帮本来就是做IP的人，或是像你们这种做培训，做MCN的机构AI化"},{"date":"2026-11-09","time":"19:45","talker":"（重复提醒）","talker_masked":"某位好友","is_group":false,"text":"搞 AI，你还是换个苹果电脑。就是 Windows 的电脑各个环节都会卡你一下"},{"date":"2026-11-20","time":"20:02","talker":"8","talker_masked":"某位好友","is_group":false,"text":"AI上你可以先看看这篇文章，然后我最近看这个人的内容比较多，就是这个土豆姐"},{"date":"2026-12-04","time":"17:30","talker":"王华洁","talker_masked":"某位好友","is_group":false,"text":"我觉得你都可以自己做一个网页，网页上就是这个分身，你再接一个大模型的 API"},{"date":"2026-12-16","time":"09:44","talker":"明言","talker_masked":"某位好友","is_group":false,"text":"我觉得也没必要也很难整体提高团队 Ai 能力，有一两个人搭系统，其他人执行就行"}]};
+window.__WRAPPED_COPY__ = {"meta":{"report_title":"2026 聊天年度报告","subtitle":"把这一年流过指尖的 295,879 条对话，装订成册","period_label":"2026.01.01 — 2026.12.23 · 357 天","footer_colophon":"2026 私人聊天档案 · 仅存于本地 · 基于真实微信记录生成"},"chapters":{"cover":{"kicker":"ARCHIVE · 2026","headline":"这一年，\n你把世界聊成了系统","subline":"357 天全勤在线，29.5 万条消息往来。在算法与人情交汇的 2026，翻开属于陈瑶的私人对话年鉴。","cta_label":"拆封 2026 档案","opening_note":"支持右上角一键开启「隐私模式」，截屏分享自动脱敏"},"overview":{"kicker":"01 · 全年总览","headline":"357 天，没有一天断线","subline":"从 1 月 1 日到 12 月 23 日，你的微信像一座永不熄灯的情报与决策枢纽。","char_comparison":{"label":"全年亲手敲下 969,868 字","value_text":"≈ 1.1 部《红楼梦》","witty_note":"而流经你对话框的 766 万字总信息量，足足抵得上 10 套《三体》全集。"},"ratio_insight":"发出的 35,065 条只占 11.9%，却精准落点在核心决策与深度私聊——你是高吞吐的观察者，也是言简意赅的拍板人。","streak_insight":"连续 357 天每天都有对话记录，全年连接了 1,451 位好友与 288 个群聊。"},"rhythm":{"kicker":"02 · 时间节律","headline":"白天调度，\n晚上十点才是你的主场","subline":"消息浪潮在上午 11 点涌来，但你真正高密度输出的时刻，总在夜色沉下来之后。","chronotype_badge":"白昼雷达 · 深夜架构师","chronotype_desc":"22:00 是你全年发送消息最多的黄金一小时（2,563 条），紧随其后的是 11:00 与 23:00。白日处理推进，入夜沉淀思考。","peak_day_caption":"1 月 15 日单日涌入 1,866 条消息创全年之最；而 7 月 6 日是你最能写的一天，单日发出 296 条。","late_night_caption":"7 月 4 日凌晨 04:54，天快亮了，你还在聊 Anthropic 哲学背景出身的 AI 性格设计师。","early_morning_caption":"6 月 30 日清晨 05:13，你醒来做的第一件事，是在群里叫醒自己的 AI 分身做自我介绍。","hour_moods":{"0":"午夜余温 · 思维还没下班","1":"凌晨一点 · 只剩同频的人在线","2":"深潜时刻 · 偶尔闪现的灵感","3":"万籁俱寂 · 极少数不眠夜","4":"破晓之前 · 为好问题熬到最晚","5":"天光微亮 · 叫醒分身的清晨","6":"晨间蓄力 · 世界刚开机","7":"早安前奏 · 信息流开始升温","8":"通勤开机 · 今日份讯息抵达","9":"上午启动 · 业务线陆续上线","10":"高频推进 · 群聊与私聊齐发","11":"白日峰值 · 全天最热闹的一小时","12":"午间补给 · 边吃饭边回关键消息","13":"短暂喘息 · 午后重新对焦","14":"下午开场 · 方案与交付同步跑","15":"持续输出 · 拆解、确认、推进","16":"午后高峰 · 第二波消息潮汐","17":"收口冲刺 · 日落前的集中对齐","18":"黄昏过渡 · 从工作切向生活","19":"晚间蓄势 · 复盘与闲聊并存","20":"夜幕降临 · 深度对话开始预热","21":"灵感回流 · 你的回复越来越密","22":"黄金输出 · 全年最爱发消息的一小时","23":"深夜长谈 · 思想与情绪最坦诚的时刻"}},"soulmate":{"kicker":"03 · 年度第一","headline":"那个最接得住你话的人","subline":"在 1,451 位联系人里，有一个人的对话框断层领先，装下了你 2026 年最长的思考与最松弛的夜晚。","mystery_prompt":"点击揭晓你的 2026 年度第一联系人","reveal_button_label":"揭开答案","clues":["全年互发 12,753 条，是第 2 名的整整 4.9 倍","最爱在 23:00 互发消息，2 月单月聊了 2,792 条","7 月 4 日凌晨 04:54，你还在跟 TA 聊 AI 性格设计"],"reveal_headline":"12,753 条对话 · 约 16 万字","dedication":"从凌晨四点的 AI 哲学，到团队调度、多巴胺复盘与平静的独处时光——231 天的陪伴里，能聊硬核业务，也能接住深夜脑洞的人，最难得。","ratio_note":"你发 5,339 条，TA 发 7,414 条，来回拉扯刚好 42% : 58% 的舒服节奏。"},"constellation":{"kicker":"04 · 关系星图","headline":"你的 2026 社交引力场","subline":"私聊里有并肩打磨产品的战友与随时兜底的家人，群聊里则藏着你「只采矿、少水群」的纪律感。","contacts_tab_label":"私聊挚友 Top 15","groups_tab_label":"热闹群聊 Top 10","contacts_insight":"mike 全年 175 天陪你死磕产品与架构；妈妈在 113 天里稳稳守在榜单第 7；年末认识的 777vp 用 25 天冲进第 6，成为 12 月黑马。","contacts_insight_masked":"好友 B 全年 175 天陪你死磕产品与架构；好友 G 在 113 天里稳稳守在榜单第 7；年末认识的好友 F 用 25 天冲进第 6，成为 12 月黑马。","groups_insight":"信息量前三的超级大群你全年总共只发了 12 条——真正倾注热忱的主场，是「自然流」与「Token 变现·AI 共创群」（合计发言 5,761 条）。","groups_insight_masked":"信息量前三的超级大群你全年总共只发了 12 条——真正倾注热忱的主场，是「高频群 #4」与「高频群 #5」（合计发言 5,761 条）。","filehelper_card":{"title":"隐藏彩蛋 · 第 0 号外挂大脑","headline":"文件传输助手 · 2,050 条","caption":"338 天几乎日日相见：1,596 段随手记、326 条链接、108 张截图。发给自己的，往往是最值钱的灵感半成品。"}},"lexicon":{"kicker":"05 · 年度词云","headline":"AI、Skill 与「直接」","subline":"一个人的高频词，就是她这一年真实的注意力账本。","keyword_notes":{"AI":"全年出现 7,913 次，其中你自己说了 3,811 次——不是旁观者，是每天泡在里面的造局者。","产品":"1,869 次提及。从灵感走向可复制的产品，是你 2026 的主线。","客户":"1,748 次提及。所有技术热词，最后都要回到真实客户的痛点与账本。","工具":"1,321 次提及。不迷信工具，但永远第一时间测完最好用的那批。","Skill":"1,224 次里你自己说了 1,057 次！几乎凭一己之力把 Skill 聊成了年度热词。","Claude":"990 次提及。2026 年陪你加班最多的「数字同事」。","文案":"933 次提及。好表达与好系统，在你这里从来不冲突。","线下":"858 次提及。屏幕里聊 AI，屏幕外见真人，虚实结合。","Agent":"851 次提及。从单点 Prompt 进化到多 Agent 协作的一年。","方案":"845 次提及。比起空谈概念，你更习惯直接甩出一套可落地解法。","IP":"748 次提及。你在 4 月写过：IP 绝对不是 AI 写点文案这么简单。","飞书":"616 次提及。开源 CLI 叠加 Claude Code，成了你今年最顺手的效率组合。","成都":"579 次提及。烟火气与效率感并存的坐标。","交付":"438 次提及。能跑通闭环的交付，才是硬通货。","工作流":"355 次提及。能沉淀成工作流的，绝不靠人力重复做第二遍。"},"catchphrase_intro":"「直接」以 487 次登顶年度口头禅，紧随其后的是「好的」「其实」「收到」「OK」——行动派的语言从不绕弯。","laughter_caption":"别人聊微信靠「😂」，你的年度表情包前两名却是「😯」(96 次) 和「🤔」(90 次)。全年别人笑了 10,089 次，你只发了 180 次「哈哈」，最长一次也就 4 个字——冷静克制，绝不廉价给笑声。","quarterly_narrative":[{"quarter":"Q1","theme":"马年开局 · 摸清底牌","note":"从新年拜年、圆桌交流，一路切入 Prompt 与陪跑模型拆解。"},{"quarter":"Q2","theme":"架构觉醒 · 线下势能","note":"群响、操盘课、爆品与西雅图；把实践抽象成 5 层 Agent 架构。"},{"quarter":"Q3","theme":"Skill 爆发 · 奔赴远方","note":"一边打磨粗剪精剪与 Skill 生产线，一边去了巴厘岛与溯溪。"},{"quarter":"Q4","theme":"野心杠杆 · 轻盈收官","note":"拥抱 Gemini 与 Antigravity，用更轻的系统撬动更大的效能。"}]},"timeline":{"kicker":"06 · 月度记忆轴","headline":"十二个月的回声","subline":"点击任意月份，翻回那一刻你最在意的事与人。","months":[{"month":"2026-01","label":"1月","keyword":"开年满格","headline":"33,253 条消息，全年最滚烫的起点","caption":"1 月 15 日创下单日 1,866 条全年峰值。一边聊酒店与新年，一边把团队调度与 AI 陪跑模式梳理成型。","quote":"一个事情必须要有一个领导者，要让一个人来做主，负责整体的调度。"},{"month":"2026-02","label":"2月","keyword":"深夜长谈","headline":"马年春节里，2,792 条掏心窝的对话","caption":"和年度第一好友张浩川迎来最密集的交流月，在烟花与拜年之间，复盘多巴胺、关系与内核稳定。","caption_masked":"和年度第一好友迎来最密集的交流月，在烟花与拜年之间，复盘多巴胺、关系与内核稳定。","quote":"看似内向，但是内核稳定。"},{"month":"2026-03","label":"3月","keyword":"动手造器","headline":"OpenClaw 与多 Agent 拆解的春天","caption":"32,019 条消息的热度里，开始把文字转语音、素材抓取、视频合成拆成一个个可复用的 Agent。","quote":"这可能是个非常复杂的项目，但我也想试一试。"},{"month":"2026-04","label":"4月","keyword":"架构觉醒","headline":"全年最爱输出的一个月（3,762 条）","caption":"从罗福莉的采访联想到自己的 5 层 Agent 架构，也停下来重新校准：IP 从来不只是写文案。","quote":"好久没有思考 IP 这件事了，IP 绝对不是 AI 写点文案这么简单。"},{"month":"2026-05","label":"5月","keyword":"上下文","headline":"在共创群写下年度最锋利的洞察","caption":"群响、播客与私董会交织，你在劳动节深夜讲透了 AI 交互的三层护城河：高质量上下文与团队共享。","quote":"第三层是整个团队要有高质量的上下文 + 好的上下文共享方式。"},{"month":"2026-06","label":"6月","keyword":"操盘与分身","headline":"在西雅图与操盘课之间，叫醒了 AI 分身","caption":"一边打磨更轻盈的客户转化路径，一边在 6 月 30 日清晨 05:13 测起了自己的 AI 分身。","quote":"如果你还有想要追求的、还有想要达到的，就是一个幸福的状态。"},{"month":"2026-07","label":"7月","keyword":"不眠七月","headline":"凌晨 04:54 的哲学，与单日 296 条输出","caption":"7 月 4 日聊 AI 性格聊到天亮，7 月 6 日创下单日发言纪录；工作之外，也享受了一段难得平静的独处。","quote":"AI 的性格设计也蛮重要的，Anthropic 专门设计 AI 性格的那个人是哲学背景出身。"},{"month":"2026-08","label":"8月","keyword":"Skill 哲学","headline":"去巴厘岛和溯溪，也看透了老板的杠杆","caption":"陈宇凌成为本月最热聊搭子，在海风、苹果电脑与 GitHub 之间，你们达成共识：轻资产、重系统。","caption_masked":"好友 E 成为本月最热聊搭子，在海风、苹果电脑与 GitHub 之间，你们达成共识：轻资产、重系统。","quote":"老板最应该做的就是搭流程、做 Skill，做好了它就可以一直给你生产。"},{"month":"2026-09","label":"9月","keyword":"迭代升级","headline":"中秋、体检、家人，与 Skill 2.0","caption":"慢下来关心身体与家人，同时和战友反复推演：现阶段把 AI 用在 IP 孵化里，比追风口更扎实。","quote":"我觉得这个 Skill 应该升级了，这几天试一试。"},{"month":"2026-10","label":"10月","keyword":"野心与杠杆","headline":"吃顿晚饭的工夫，AI 交出 21 条片子","caption":"10 月关键词写满「野心」「效能」「杠杆」——把两小时分享交给 AI 处理，6 点去吃饭，9 点回来验收。","quote":"把接近两小时的分享素材给 AI，出了一条长片和 20 条短片，这是我 6 点去吃饭、9 点回来检查的。"},{"month":"2026-11","label":"11月","keyword":"边界与自由","headline":"Cursor、Gemini 与 Antigravity 登场","caption":"新工具轮番上阵，深夜也在和朋友探讨更深的问题：当不再被固定标准束缚，如何找到脚踏实地的方向。","quote":"有时候没有边界的时候，反而更需要自己定下脚踏实地的方向。"},{"month":"2026-12","label":"12月","keyword":"轻盈收官","headline":"让 AI 替自己试错，带着新朋友走向 2027","caption":"777vp 空降 12 月热聊榜首；在圣诞与跨年的节奏里，你已经把「高频试错、低耗筛选」活成了本能。","caption_masked":"好友 F 空降 12 月热聊榜首；在圣诞与跨年的节奏里，你已经把「高频试错、低耗筛选」活成了本能。","quote":"很多新的东西出来，我让 AI 试，就不怎么浪费时间；有一半会让我觉得哇哦，那我就采用。"}]},"echoes":{"kicker":"07 · 年度回声","headline":"值得截屏留存的四句话","subline":"在二十九万条转瞬即逝的对话里，这几个瞬间，藏着你 2026 年最真实的分量。","cards":[{"tag":"年度认知","date":"2026-05-01 · 22:53","speaker_context":"自然流【Token变现．AI共创群】","speaker_context_masked":"高频群 #5","quote":"跟 AI 交互，上下文很重要这是第一层；第二层是要有自己高质量的上下文，这超过知识库的概念；第三层是整个团队要有高质量的上下文 + 好的共享方式。","editorial_note":"很多人还在背提示词模板时，你已经把题做到了团队系统层。"},{"tag":"方法论瞬间","date":"2026-08-15 · 20:58","speaker_context":"与 陈宇凌 的对话","speaker_context_masked":"与 好友 E 的对话","quote":"我觉得老板最应该做的就是搭流程、做 Skill，因为这些但凡做好了之后，它就可以一直给你生产这些东西。","editorial_note":"2026 年你说了 1,057 次 Skill，这是最凝练的一句注脚。"},{"tag":"深夜哲学","date":"2026-06-04 · 22:46","speaker_context":"与 张浩川 的对话","speaker_context_masked":"与 好友 A 的对话","quote":"之前有个建造城市的游戏要很费劲收集原材料，后面我搞了个破解版，一两个小时建到最豪华，然后就觉得没意思了。","editorial_note":"追求极致效率的人，也最懂得「过程本身」为什么迷人。"},{"tag":"2026 终局心态","date":"2026-12-13 · 00:17","speaker_context":"自然流【Token变现．AI共创群】","speaker_context_masked":"高频群 #5","quote":"很多新的东西出来，我都会试一试。我让 AI 试，其实就不怎么浪费时间。可能有一半会觉得，哇哦，这个方案比之前好很多，那我就采用。","editorial_note":"不焦虑、不盲从、先让系统跑一遍——这就是你 2026 年练出的松弛感。"}]},"persona":{"kicker":"08 · 2026 社交人格签","headline":"你的年度聊天人格已生成","subline":"点击保存 9:16 专属海报，或切入「数据全景版」探索每一项完整榜单。"}},"persona":{"archetype_name":"冷静架构师 · 深夜信号塔","archetype_code":"ARCH-26 · 22:00","tagline":"白天在群里静默采矿，晚上十点开始重构世界。","summary":"2026 年的陈瑶，在 29.5 万条消息洪流里保持着罕见的清醒：高密度吸收信息，低噪音精准出手，把高频经验沉淀成 Skill，把最长的夜留给真正同频的灵魂与好问题。","traits":[{"label":"高敏信息雷达","desc":"288 个群聊、26 万条接收消息，前三大群全年仅发言 12 次，只取信号、拒绝噪音。"},{"label":"Skill 主义行动派","desc":"口头禅第一名是「直接」(487 次)，全年提了 7,913 次 AI，能搭成系统的绝不硬扛。"},{"label":"克制而走心的夜行者","desc":"最常用表情是 😯 与 🤔，全年只发 180 次哈哈，却愿为好问题聊到凌晨 04:54。"}],"dimensions":[{"label":"信息吞吐力","score":98},{"label":"系统构建欲","score":96},{"label":"深夜清醒度","score":91},{"label":"情绪克制感","score":87}],"lucky_2027_note":"2027 年，愿你搭好的每一条工作流都稳稳跑出复利；而凌晨四点的屏幕前，多一点好眠，少一点不得不熬的夜。"},"poster_card":{"header_badge":"2026 CHAT WRAPPED · ARCHIVE","title":"陈瑶的 2026 聊天年度人格","persona_name":"冷静架构师 · 深夜信号塔","one_liner":"白天在群里静默采矿，晚上十点开始重构世界。","stat_chips":[{"label":"全年对话","value":"295,879 条"},{"label":"全勤连聊","value":"357 / 357 天"},{"label":"年度关键词","value":"AI · Skill · 直接"},{"label":"黄金主场","value":"22:00 — 23:59"}],"footer_stamp":"2026.01.01 — 2026.12.23 · 私人年度档案"}};
+  </script>
+  <script>
+/* ==========================================================================
+   Data Adapter & Placeholder Schema for 2026 Chat Wrapped
+   Aligned 100% with data/story_blueprint.json (story_copy_schema)
+   and resilient to stats_2026.json / highlights_2026.json field shapes.
+   ========================================================================== */
+
+(function (global) {
+  const DEFAULT_HOUR_MOODS = {
+    0: "午夜场 · 灵感与心事",
+    1: "凌晨一点 · 还没睡的同行者",
+    2: "深夜漫游 · 静谧的屏幕微光",
+    3: "极夜时刻 · 失眠或突发奇想",
+    4: "黎明之前 · 全天最安静的一小时",
+    5: "早鸟出没 · 清晨第一声问候",
+    6: "醒来摸手机 · 开启新的一天",
+    7: "通勤路上 · 碎片消息热身",
+    8: "早间开机 · 今日安排确认",
+    9: "上午冲刺 · 高效沟通上线",
+    10: "节奏拉满 · 工作流全速运转",
+    11: "午饭倒计时 · 边忙边约饭",
+    12: "午间小憩 · 干饭与摸鱼并行",
+    13: "饭后缓神 · 轻度闲聊回血",
+    14: "午后主力 · 密集协作时段",
+    15: "下午茶时刻 · 咖啡与灵感同步",
+    16: "推进高峰 · 方案与进展齐飞",
+    17: "收尾冲刺 · 准备切换下班模式",
+    18: "傍晚松弛 · 晚霞与下班分享",
+    19: "晚餐时间 · 生活气最浓的片段",
+    20: "晚间黄金档 · 走心畅聊开始",
+    21: "热聊高峰 · 白天的故事都在此刻讲",
+    22: "睡前复盘 · 群聊与私聊都很热闹",
+    23: "晚安边缘 · 再聊最后五分钟"
+  };
+
+  const PLACEHOLDER_STATS = {
+    meta: {
+      year: 2026,
+      date_range: { start: "2026-01-01", end: "2026-12-23", total_days: 357 }
+    },
+    overview: {
+      total_messages: 48620,
+      sent_messages: 22410,
+      received_messages: 26210,
+      total_chars: 864200,
+      active_days: 342,
+      longest_streak_days: 89,
+      unique_contacts: 168,
+      unique_groups: 42,
+      message_types: {
+        text: 36480,
+        image: 5820,
+        sticker: 3140,
+        voice: 1280,
+        link: 1120,
+        video: 460,
+        other: 320
+      }
+    },
+    time: {
+      hourly_distribution: [
+        1120, 640, 310, 140, 85, 70, 190, 620,
+        1480, 2650, 3420, 3190, 2740, 2890, 3310, 3560,
+        3680, 3240, 2910, 2760, 3120, 3380, 2720, 1405
+      ],
+      monthly_volume: [
+        { month: "2026-01", total: 3420, sent: 1580, received: 1840 },
+        { month: "2026-02", total: 3890, sent: 1790, received: 2100 },
+        { month: "2026-03", total: 4120, sent: 1920, received: 2200 },
+        { month: "2026-04", total: 3760, sent: 1710, received: 2050 },
+        { month: "2026-05", total: 4380, sent: 2040, received: 2340 },
+        { month: "2026-06", total: 4620, sent: 2180, received: 2440 },
+        { month: "2026-07", total: 3940, sent: 1810, received: 2130 },
+        { month: "2026-08", total: 4210, sent: 1960, received: 2250 },
+        { month: "2026-09", total: 4510, sent: 2090, received: 2420 },
+        { month: "2026-10", total: 4180, sent: 1920, received: 2260 },
+        { month: "2026-11", total: 4460, sent: 2010, received: 2450 },
+        { month: "2026-12", total: 3130, sent: 1400, received: 1730 }
+      ],
+      peak_day: { date: "2026-06-18", count: 684, context: "从早聊到深夜的一天" },
+      latest_night_message: { date: "2026-08-14", time: "03:47", contact: "林夏", preview: "睡不着，突然想到一个绝妙的点子" },
+      earliest_morning_message: { date: "2026-04-02", time: "05:38", contact: "陈默", preview: "出发去机场了，落地联系" }
+    },
+    people: {
+      top_contacts: [
+        { name: "林夏", total: 9420, sent: 4610, received: 4810, peak_month: "2026-06", first_date: "2026-01-01", last_date: "2026-12-23" },
+        { name: "陈默", total: 5180, sent: 2420, received: 2760, peak_month: "2026-09", first_date: "2026-01-02", last_date: "2026-12-22" },
+        { name: "周予", total: 3640, sent: 1690, received: 1950, peak_month: "2026-05", first_date: "2026-01-04", last_date: "2026-12-21" },
+        { name: "苏禾", total: 2890, sent: 1320, received: 1570, peak_month: "2026-11", first_date: "2026-01-08", last_date: "2026-12-20" },
+        { name: "陆沉", total: 2240, sent: 1080, received: 1160, peak_month: "2026-03", first_date: "2026-01-11", last_date: "2026-12-18" },
+        { name: "许知意", total: 1810, sent: 890, received: 920, peak_month: "2026-08", first_date: "2026-02-01", last_date: "2026-12-19" },
+        { name: "顾川", total: 1490, sent: 720, received: 770, peak_month: "2026-10", first_date: "2026-01-15", last_date: "2026-12-12" },
+        { name: "沈念", total: 1210, sent: 560, received: 650, peak_month: "2026-02", first_date: "2026-01-03", last_date: "2026-12-15" }
+      ],
+      top_groups: [
+        { name: "深夜灵感补给站", total: 4820, sent: 1120, received: 3700, peak_month: "2026-06" },
+        { name: "2026 产品攻坚小队", total: 3650, sent: 980, received: 2670, peak_month: "2026-09" },
+        { name: "周末去哪吃", total: 2140, sent: 610, received: 1530, peak_month: "2026-05" },
+        { name: "相亲相爱一家人", total: 1760, sent: 420, received: 1340, peak_month: "2026-02" },
+        { name: "读书与播客同好会", total: 1190, sent: 340, received: 850, peak_month: "2026-11" }
+      ],
+      filehelper: { total: 612, sent: 612 }
+    },
+    language: {
+      top_keywords: [
+        { word: "哈哈哈", count: 1420 },
+        { word: "可以", count: 890 },
+        { word: "安排", count: 642 },
+        { word: "马上", count: 520 },
+        { word: "方案", count: 486 },
+        { word: "确实", count: 432 },
+        { word: "收到", count: 388 },
+        { word: "晚安", count: 318 },
+        { word: "太绝了", count: 294 },
+        { word: "周末", count: 276 },
+        { word: "搞定", count: 248 },
+        { word: "咖啡", count: 215 }
+      ],
+      catchphrases: [
+        { phrase: "哈哈哈", count: 1420 },
+        { phrase: "确实", count: 432 },
+        { phrase: "可以的", count: 365 },
+        { phrase: "没问题", count: 310 },
+        { phrase: "我看看", count: 278 }
+      ],
+      laughter_stats: { total: 1840 },
+      top_emojis: [
+        { emoji: "[捂脸]", count: 612 },
+        { emoji: "[破涕为笑]", count: 485 },
+        { emoji: "[旺柴]", count: 390 },
+        { emoji: "[偷笑]", count: 274 }
+      ]
+    }
+  };
+
+  const PLACEHOLDER_COPY = {
+    meta: {
+      report_title: "2026 聊天年度报告",
+      subtitle: "这一年，我们在屏幕两端交换过的每一个字，都悄悄拼出了生活的形状。",
+      period_label: "2026.01.01 — 2026.12.23",
+      footer_colophon: "ARCHIVE 2026 · PRIVATE EDITION"
+    },
+    chapters: {
+      cover: {
+        kicker: "ARCHIVE · 2026",
+        headline: "2026 聊天年度报告",
+        subline: "这一年，我们在屏幕两端交换过的每一个字，都悄悄拼出了生活的形状。",
+        cta_label: "拆封 2026 聊天档案",
+        opening_note: "357 天 · 私人年度志"
+      },
+      overview: {
+        kicker: "01 · 全年总览",
+        headline: "这一年，你写下了一部厚重的生活手记",
+        subline: "每一条发出去和收到的消息，都是时间留下的回声。",
+        char_comparison: {
+          label: "文字体量换算",
+          value_text: "约 8 本《小王子》",
+          witty_note: "哪怕只是日常碎碎念，拼在一起也是一部真实的长篇纪实。"
+        },
+        ratio_insight: "发出与收到的节奏恰到好处，既有主动分享，也有认真倾听。",
+        streak_insight: "最热切的那段日子里，你连续 89 天没有断过线。"
+      },
+      rhythm: {
+        kicker: "02 · 时间节律",
+        headline: "你的 24 小时聊天生物钟",
+        subline: "点按圆环任意小时，看看你在一天中的哪个角落最容易打开话匣子。",
+        chronotype_badge: "午后推进 · 夜间走心",
+        chronotype_desc: "白天把事情推进到位，夜晚把情绪留给在意的人。",
+        peak_day_caption: "全年最沸腾的一天，屏幕几乎没怎么暗下去过。",
+        late_night_caption: "最晚的一次深夜未眠，屏幕那头居然还有人接住你。",
+        early_morning_caption: "天还没全亮，你已经发出了当天的第一条消息。",
+        hour_moods: DEFAULT_HOUR_MOODS
+      },
+      soulmate: {
+        kicker: "03 · 年度第一",
+        headline: "2026 年，谁占据了你最多的屏幕时间？",
+        subline: "先别急着翻牌，根据下面三条线索猜猜 TA 是谁。",
+        mystery_prompt: "点按下方按钮，揭晓你的 2026 年度第一",
+        reveal_button_label: "点击揭晓 TA 的名字",
+        clues: [
+          "全年互动超过 9,000 条消息",
+          "6 月你们聊得最火热",
+          "几乎从年初第一天聊到了年末"
+        ],
+        reveal_headline: "全年无休的默契共振",
+        dedication: "很多看似微不足道的瞬间，第一个想分享的人总是 TA。",
+        ratio_note: "你发一句、TA 回一句，是最舒服的双向奔赴。"
+      },
+      constellation: {
+        kicker: "04 · 关系星图",
+        headline: "高频出现的人，构成了你的年度坐标系",
+        subline: "私聊是深度连接，群聊是热闹现场。切换榜单，看看谁一直在你身边。",
+        contacts_tab_label: "私聊好友榜",
+        groups_tab_label: "热聊群聊榜",
+        contacts_insight: "排名前列的人，往往接住了你这一年最多的高光与吐槽。",
+        groups_insight: "有些群平时潜水，一旦聊起来就是停不下来的信息流。",
+        filehelper_card: {
+          title: "文件传输助手 · 彩蛋",
+          headline: "612 条只发给自己的消息",
+          caption: "它从不回复，却默默替你存下了这一年所有的临时灵感、截图与链接。"
+        }
+      },
+      lexicon: {
+        kicker: "05 · 年度词云",
+        headline: "藏在高频词里的 2026 情绪密码",
+        subline: "点击任意词语气泡，查看它的出现次数与专属注解。",
+        keyword_notes: {
+          "哈哈哈": "今年你最慷慨的情绪反馈，也是最万能的润滑剂。",
+          "安排": "行动力拉满的暗号，说出口就意味着要落地。",
+          "确实": "深度共鸣时的灵魂点头。",
+          "晚安": "留给重要的人的一天句号。"
+        },
+        catchphrase_intro: "你的年度口头禅",
+        laughter_caption: "这一年你敲下了 1,840 次笑声，快乐从来不吝啬表达。",
+        quarterly_narrative: [
+          { quarter: "Q1", theme: "蓄力与启程", note: "立计划、定方向，聊天里满是新年的节奏感。" },
+          { quarter: "Q2", theme: "密集推进", note: "沟通密度迅速攀升，迎来全年最热聊的春夏。" },
+          { quarter: "Q3", theme: "交付与远行", note: "一边推进关键节点，一边在缝隙里透气。" },
+          { quarter: "Q4", theme: "冲刺与回望", note: "把一年走过的路慢慢收口，装订成册。" }
+        ]
+      },
+      timeline: {
+        kicker: "06 · 月度记忆轴",
+        headline: "十二个月的起伏，各有各的注脚",
+        subline: "点击柱状图或月份标签，翻开 2026 每一页的专属记忆。",
+        months: [
+          { month: "2026-01", label: "1月", keyword: "启程", headline: "新年第一周的起跑线", caption: "带着新一年的计划清单，对话重新热络起来。", quote: "今年我们把这件事真正做出来。" },
+          { month: "2026-02", label: "2月", keyword: "团圆", headline: "春节档的热闹与祝福", caption: "家群与老友纷纷冒泡，屏幕满是烟火气。", quote: "新年快乐，平安顺遂！" },
+          { month: "2026-03", label: "3月", keyword: "提速", headline: "春天的节奏骤然加快", caption: "工作与生活同时切入正轨，讨论密度明显上升。", quote: "这版终于顺眼多了。" },
+          { month: "2026-04", label: "4月", keyword: "远行", headline: "一次清晨五点半的出发", caption: "在春风里换了座城市呼吸，消息里满是沿途见闻。", quote: "落地了，这边风很舒服。" },
+          { month: "2026-05", label: "5月", keyword: "热聊", headline: "初夏夜晚的灵感迸发", caption: "好几个夜晚聊到停不下来，新想法层出不穷。", quote: "这个想法太绝了，明天就试。" },
+          { month: "2026-06", label: "6月", keyword: "巅峰", headline: "全年消息量的最高峰", caption: "这一月你的对话框几乎没有冷场，日均破百。", quote: "居然真的赶在节点前搞定了！" },
+          { month: "2026-07", label: "7月", keyword: "沉淀", headline: "盛夏里的慢半拍", caption: "稍微放慢节奏，多了一些走心的长段交流。", quote: "慢一点没关系，方向对就行。" },
+          { month: "2026-08", label: "8月", keyword: "深夜", headline: "创下年度最晚聊天记录", caption: "凌晨三点多的屏幕微光，记录了一次难忘的夜谈。", quote: "睡不着，突然想到一个绝妙的点子。" },
+          { month: "2026-09", label: "9月", keyword: "丰收", headline: "群聊与私聊双线开花", caption: "关键节点集中落地，庆祝的消息刷了屏。", quote: "辛苦大家，今晚必须庆祝。" },
+          { month: "2026-10", label: "10月", keyword: "松弛", headline: "秋高气爽的约饭季", caption: "图片和定位变多了，生活气在对话框里蔓延。", quote: "这家店真的值得再来一次。" },
+          { month: "2026-11", label: "11月", keyword: "冲刺", headline: "年底前的关键加速", caption: "把大事拆成一个个小节点，稳稳推进。", quote: "一步步拆，我们肯定能拿下。" },
+          { month: "2026-12", label: "12月", keyword: "回望", headline: "站在 2026 的尾声", caption: "回头翻看这一年的对话，原来已经走过这么远。", quote: "回头看，今年真的走过好多路。" }
+        ]
+      },
+      echoes: {
+        kicker: "07 · 年度回声",
+        headline: "时间会冲淡很多事，但这些句子留了下来",
+        subline: "从 2026 年的聊天记录里打捞出的几个真实切片。",
+        cards: [
+          {
+            tag: "年度执行力",
+            date: "2026-06-18",
+            speaker_context: "与 林夏 的对话",
+            speaker_context_masked: "与 好友 A 的对话",
+            quote: "居然真的赶在节点前搞定了，这一刻值得记一笔。",
+            editorial_note: "所有熬过的夜，在说出这句话时都有了回响。"
+          },
+          {
+            tag: "深夜灵感",
+            date: "2026-08-14",
+            speaker_context: "凌晨 03:47 · 致 林夏",
+            speaker_context_masked: "凌晨 03:47 · 致 好友 A",
+            quote: "睡不着，突然想到一个绝妙的点子，先发给你怕明天忘了。",
+            editorial_note: "有个随时能接住奇思妙想的人，是 2026 最好的礼物。"
+          },
+          {
+            tag: "日常松弛",
+            date: "2026-10-19",
+            speaker_context: "周末去哪吃",
+            speaker_context_masked: "高频群 #3",
+            quote: "忙完这阵一定好好吃一顿，谁也别先鸽。",
+            editorial_note: "生活的盼头，往往藏在下一顿约好的饭里。"
+          }
+        ]
+      },
+      persona: {
+        kicker: "08 · 2026 社交人格签",
+        headline: "你的年度聊天人格已签发",
+        subline: "把这一年的对话气场浓缩成一张专属卡片，可一键生成 9:16 海报保存。"
+      }
+    },
+    persona: {
+      archetype_name: "深夜灵感架构师",
+      archetype_code: "NIGHT-BUILDER · 2026",
+      tagline: "白天高效推进，夜晚释放热忱",
+      summary: "你把认真和靠谱留给正在推进的事情，把松弛、笑声和奇思妙想留给真正信任的人。",
+      traits: [
+        { label: "行动派回复者", desc: "「安排」「搞定」高频出现，言出必行" },
+        { label: "情绪价值满分", desc: "用高频笑声和表情包接住每一次分享" },
+        { label: "夜间高能输出", desc: "夜深之后思维更澄澈，金句频出" }
+      ],
+      dimensions: [
+        { label: "表达欲", score: 86 },
+        { label: "响应度", score: 91 },
+        { label: "夜猫指数", score: 78 },
+        { label: "幽默值", score: 89 }
+      ],
+      lucky_2027_note: "2027 签语：愿你发出的每条消息，都有温柔而笃定的回声。"
+    },
+    poster_card: {
+      header_badge: "2026 CHAT WRAPPED",
+      title: "我的 2026 聊天年度报告",
+      persona_name: "深夜灵感架构师",
+      one_liner: "白天高效推进，夜晚释放热忱。",
+      stat_chips: [
+        { label: "全年消息", value: "48,620 条" },
+        { label: "活跃天数", value: "342 天" },
+        { label: "最长连聊", value: "89 天" }
+      ],
+      footer_stamp: "2026.01.01 — 2026.12.23 · PRIVATE ARCHIVE"
+    }
+  };
+
+  function toNum(v, fallback = 0) {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function safeStr(v, fallback = "") {
+    return typeof v === "string" && v.trim() ? v.trim() : fallback;
+  }
+
+  function parseMonthNum(m, fallback = 1) {
+    if (typeof m === "number" && m >= 1 && m <= 12) return m;
+    if (typeof m === "string") {
+      const match = m.match(/(\d{1,2})$/);
+      if (match) {
+        const n = parseInt(match[1], 10);
+        if (n >= 1 && n <= 12) return n;
+      }
+    }
+    return fallback;
+  }
+
+  function letterAlias(idx) {
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    return idx < letters.length ? `好友 ${letters[idx]}` : `好友 #${idx + 1}`;
+  }
+
+  function normalizeDataset(rawStats, rawHighlights, rawCopy) {
+    const stats = rawStats && typeof rawStats === "object" ? rawStats : PLACEHOLDER_STATS;
+    const highlights = rawHighlights && typeof rawHighlights === "object" ? rawHighlights : {};
+    const copy = rawCopy && typeof rawCopy === "object" ? rawCopy : PLACEHOLDER_COPY;
+
+    const sMeta = stats.meta || {};
+    const sDateRange = sMeta.date_range || {};
+    const rangeStart = safeStr(sDateRange.start || sMeta.range_start, "2026-01-01");
+    const rangeEnd = safeStr(sDateRange.end || sMeta.range_end, "2026-12-23");
+    const daysInRange = toNum(sDateRange.total_days || sMeta.days_in_range, 357);
+
+    const ov = stats.overview || PLACEHOLDER_STATS.overview;
+    const tp = stats.time || stats.time_patterns || PLACEHOLDER_STATS.time;
+    const ppl = stats.people || PLACEHOLDER_STATS.people;
+    const lang = stats.language || PLACEHOLDER_STATS.language;
+
+    const totalMessages = toNum(ov.total_messages ?? ov.total, 0);
+    const sentMessages = toNum(ov.sent_messages ?? ov.sent, 0);
+    const receivedMessages = toNum(ov.received_messages ?? ov.received, Math.max(0, totalMessages - sentMessages));
+    const totalChars = toNum(ov.total_chars ?? ov.total_characters ?? ov.characters, 0);
+    const sentChars = toNum(ov.sent_chars, 0);
+    const activeDays = toNum(ov.active_days, 0);
+    const longestStreak = toNum(ov.longest_streak_days ?? ov.longest_streak ?? ov.max_streak, 0);
+    const uniqueContacts = toNum(ov.unique_contacts ?? ov.contact_count, 0);
+    const uniqueGroups = toNum(ov.unique_groups ?? ov.group_count, 0);
+
+    const fhObj = ppl.filehelper || {};
+    const filehelperCount = toNum(
+      typeof fhObj === "number" ? fhObj : (fhObj.total ?? fhObj.count ?? ov.filehelper_messages),
+      0
+    );
+
+    // Message types (Apple system palette)
+    const rawTypes = ov.message_types || ov.type_breakdown || {};
+    const messageTypes = [
+      { key: "text", label: "文字", count: toNum(rawTypes.text, 0), color: "#0071e3" },
+      { key: "image", label: "图片", count: toNum(rawTypes.image, 0), color: "#ff9500" },
+      { key: "link", label: "链接/卡片", count: toNum(rawTypes.link_card ?? rawTypes.link ?? rawTypes.card ?? rawTypes.app, 0), color: "#5856d6" },
+      { key: "sticker", label: "表情包", count: toNum(rawTypes.sticker ?? rawTypes.emoji, 0), color: "#34c759" },
+      { key: "video", label: "视频", count: toNum(rawTypes.video, 0), color: "#af52de" },
+      { key: "voice", label: "语音", count: toNum(rawTypes.voice ?? rawTypes.audio, 0), color: "#ff375f" },
+      { key: "other", label: "其他", count: toNum(rawTypes.system_other ?? rawTypes.other ?? rawTypes.system, 0), color: "#8e8e93" }
+    ].filter(t => t.count > 0);
+
+    // 24-hour distribution
+    const hourly = Array(24).fill(0);
+    const rawHourly = tp.hourly_distribution || tp.hourly || [];
+    if (Array.isArray(rawHourly)) {
+      rawHourly.forEach((item, idx) => {
+        if (typeof item === "number" && idx < 24) hourly[idx] = item;
+        else if (item && typeof item === "object") {
+          const h = toNum(item.hour, idx);
+          if (h >= 0 && h < 24) hourly[h] = toNum(item.count ?? item.total, 0);
+        }
+      });
+    } else if (rawHourly && typeof rawHourly === "object") {
+      Object.keys(rawHourly).forEach(k => {
+        const h = parseInt(k, 10);
+        if (h >= 0 && h < 24) hourly[h] = toNum(rawHourly[k], 0);
+      });
+    }
+
+    let peakHour = 0;
+    hourly.forEach((c, h) => { if (c > hourly[peakHour]) peakHour = h; });
+
+    const cCh = copy.chapters || PLACEHOLDER_COPY.chapters;
+    const hourMoods = {
+      ...DEFAULT_HOUR_MOODS,
+      ...((cCh.rhythm && cCh.rhythm.hour_moods) || {})
+    };
+
+    // 12-month volume + highlights + copy
+    const rawMonthly = tp.monthly_volume || tp.monthly || [];
+    const rawHighMonths = highlights.monthly_highlights || highlights.months || [];
+    const rawCopyMonths = (cCh.timeline && Array.isArray(cCh.timeline.months)) ? cCh.timeline.months : [];
+
+    const monthly = [];
+    for (let m = 1; m <= 12; m++) {
+      const mStat = rawMonthly.find(x => parseMonthNum(x.month, 0) === m) || rawMonthly[m - 1] || {};
+      const mHigh = rawHighMonths.find(x => parseMonthNum(x.month, 0) === m) || {};
+      const mCopy = rawCopyMonths.find(x => parseMonthNum(x.month, 0) === m) || {};
+      const total = toNum(mStat.total ?? mStat.count, 0);
+      const sent = toNum(mStat.sent, Math.round(total * 0.45));
+      const received = toNum(mStat.received, Math.max(0, total - sent));
+      monthly.push({
+        month: m,
+        label: safeStr(mCopy.label || mStat.label, `${m}月`),
+        total,
+        sent,
+        received,
+        keyword: safeStr(mCopy.keyword || mHigh.keyword, `${m}月印记`),
+        headline: safeStr(mCopy.headline || mHigh.title, `${m}月聊天记忆`),
+        top_contact: safeStr(mStat.top_contact || mHigh.top_contact || mCopy.top_contact, ""),
+        top_contact_masked: safeStr(mStat.top_contact_masked || mHigh.top_contact_masked, ""),
+        caption: safeStr(mCopy.caption || mHigh.highlight || mHigh.summary, `这一月共交换了 ${total.toLocaleString("zh-CN")} 条消息。`),
+        caption_masked: safeStr(mCopy.caption_masked, ""),
+        quote: safeStr(mCopy.quote || mHigh.quote, "")
+      });
+    }
+
+    let peakMonthObj = monthly[0];
+    monthly.forEach(m => { if (m.total > peakMonthObj.total) peakMonthObj = m; });
+
+    // Contacts & Groups
+    const rawContacts = Array.isArray(ppl.top_contacts) ? ppl.top_contacts : [];
+    const topContacts = rawContacts.map((c, idx) => {
+      const total = toNum(c.total ?? c.count ?? c.messages, 0);
+      const sent = toNum(c.sent, Math.round(total * 0.48));
+      const received = toNum(c.received, Math.max(0, total - sent));
+      const pm = parseMonthNum(c.peak_month, peakMonthObj.month);
+      return {
+        rank: idx + 1,
+        name: safeStr(c.name || c.display_name || c.remark, `好友 #${idx + 1}`),
+        alias: safeStr(c.masked_name, letterAlias(idx)),
+        total,
+        sent,
+        received,
+        peak_month: pm,
+        first_date: safeStr(c.first_date, rangeStart),
+        last_date: safeStr(c.last_date, rangeEnd)
+      };
+    });
+
+    const rawGroups = Array.isArray(ppl.top_groups) ? ppl.top_groups : [];
+    const topGroups = rawGroups.map((g, idx) => {
+      const total = toNum(g.total ?? g.count ?? g.messages, 0);
+      const sent = toNum(g.sent, Math.round(total * 0.25));
+      const received = toNum(g.received, Math.max(0, total - sent));
+      const pm = parseMonthNum(g.peak_month, peakMonthObj.month);
+      return {
+        rank: idx + 1,
+        name: safeStr(g.name || g.display_name, `热聊群 #${idx + 1}`),
+        alias: safeStr(g.masked_name, `高频群 #${idx + 1}`),
+        total,
+        sent,
+        received,
+        peak_month: pm
+      };
+    });
+
+    // Privacy alias map for quick lookup in latest_night / earliest_morning / top_contact
+    const nameAliasMap = {};
+    topContacts.forEach(c => { nameAliasMap[c.name] = c.alias; });
+    topGroups.forEach(g => { nameAliasMap[g.name] = g.alias; });
+
+    // Keywords & Catchphrases
+    const kwNotes = (cCh.lexicon && cCh.lexicon.keyword_notes) || {};
+    const rawKeywords = Array.isArray(lang.top_keywords) ? lang.top_keywords : [];
+    const keywords = rawKeywords.slice(0, 24).map((k, idx) => {
+      const word = typeof k === "string" ? k : safeStr(k.word || k.text || k.keyword, "");
+      const count = typeof k === "string" ? 0 : toNum(k.count ?? k.freq, 0);
+      return {
+        word,
+        count,
+        note: safeStr(kwNotes[word] || (k && (k.context || k.note)), idx < 4 ? "贯穿 2026 的核心高频词" : "这一年反复出现在对话框里的熟悉词汇"),
+        tier: idx < 4 ? 1 : idx < 11 ? 2 : 3
+      };
+    }).filter(k => k.word);
+
+    const rawCatch = Array.isArray(lang.catchphrases) ? lang.catchphrases : [];
+    const catchphrases = rawCatch.slice(0, 8).map(c => ({
+      phrase: typeof c === "string" ? c : safeStr(c.phrase || c.word || c.text, ""),
+      count: typeof c === "string" ? 0 : toNum(c.count ?? c.freq, 0)
+    })).filter(c => c.phrase);
+
+    const laughterObj = lang.laughter_stats || {};
+    const laughterCount = toNum(
+      typeof laughterObj === "number" ? laughterObj : (laughterObj.total_laugh_messages ?? laughterObj.total ?? laughterObj.count ?? lang.laughter_count),
+      0
+    );
+
+    const topEmojis = (Array.isArray(lang.top_emojis) ? lang.top_emojis : []).slice(0, 6).map(e => ({
+      emoji: safeStr(e.emoji || e.name || e.text, ""),
+      count: toNum(e.count, 0)
+    })).filter(e => e.emoji);
+
+    // Echoes cards
+    const echoCards = (cCh.echoes && Array.isArray(cCh.echoes.cards) && cCh.echoes.cards.length)
+      ? cCh.echoes.cards
+      : (Array.isArray(highlights.memorable_quotes) && highlights.memorable_quotes.length
+        ? highlights.memorable_quotes.slice(0, 4).map((q, i) => ({
+            tag: safeStr(q.tag || q.category, `片段 #${i + 1}`),
+            date: safeStr(q.date, "2026"),
+            speaker_context: safeStr(q.contact || q.speaker_context, "2026 对话片段"),
+            speaker_context_masked: `与 ${letterAlias(i)} 的对话`,
+            quote: safeStr(q.quote || q.text, ""),
+            editorial_note: safeStr(q.note || q.editorial_note, "")
+          }))
+        : PLACEHOLDER_COPY.chapters.echoes.cards);
+
+    // Quarterly narrative
+    const quarterly = (cCh.lexicon && Array.isArray(cCh.lexicon.quarterly_narrative) && cCh.lexicon.quarterly_narrative.length)
+      ? cCh.lexicon.quarterly_narrative
+      : PLACEHOLDER_COPY.chapters.lexicon.quarterly_narrative;
+
+    // Persona
+    const personaRaw = copy.persona || PLACEHOLDER_COPY.persona;
+    const persona = {
+      archetype_name: safeStr(personaRaw.archetype_name, "深夜灵感架构师"),
+      archetype_code: safeStr(personaRaw.archetype_code, "2026 CHAT ARCHETYPE"),
+      tagline: safeStr(personaRaw.tagline, ""),
+      summary: safeStr(personaRaw.summary, ""),
+      traits: Array.isArray(personaRaw.traits) ? personaRaw.traits : PLACEHOLDER_COPY.persona.traits,
+      dimensions: Array.isArray(personaRaw.dimensions) ? personaRaw.dimensions : PLACEHOLDER_COPY.persona.dimensions,
+      lucky_2027_note: safeStr(personaRaw.lucky_2027_note, "")
+    };
+
+    const posterCard = copy.poster_card || PLACEHOLDER_COPY.poster_card;
+
+    const rawPeakDay = tp.peak_day || PLACEHOLDER_STATS.time.peak_day;
+    const peakDayNorm = {
+      date: safeStr(rawPeakDay.date, ""),
+      count: toNum(rawPeakDay.total ?? rawPeakDay.count, 0),
+      top_talker: safeStr(rawPeakDay.top_talker, ""),
+      top_talker_masked: safeStr(rawPeakDay.top_talker_masked, "高频群 #1")
+    };
+
+    const rawLatest = tp.latest_night_message || tp.latest_night || PLACEHOLDER_STATS.time.latest_night_message;
+    const latestNorm = {
+      date: safeStr(rawLatest.date, ""),
+      time: safeStr(rawLatest.time, ""),
+      contact: safeStr(rawLatest.talker || rawLatest.contact, "好友"),
+      contact_masked: safeStr(rawLatest.talker_masked, "某位好友"),
+      preview: safeStr(rawLatest.snippet || rawLatest.preview, "")
+    };
+
+    const rawEarliest = tp.earliest_morning_message || tp.earliest_morning || PLACEHOLDER_STATS.time.earliest_morning_message;
+    const earliestNorm = {
+      date: safeStr(rawEarliest.date, ""),
+      time: safeStr(rawEarliest.time, ""),
+      contact: safeStr(rawEarliest.talker || rawEarliest.contact, "好友"),
+      contact_masked: safeStr(rawEarliest.talker_masked, "某位好友"),
+      preview: safeStr(rawEarliest.snippet || rawEarliest.preview, "")
+    };
+
+    return {
+      isPlaceholder: !rawStats,
+      meta: {
+        report_title: safeStr(copy.meta && copy.meta.report_title, "2026 聊天年度报告"),
+        subtitle: safeStr(copy.meta && copy.meta.subtitle, PLACEHOLDER_COPY.meta.subtitle),
+        period_label: safeStr(copy.meta && copy.meta.period_label, `${rangeStart.replace(/-/g, ".")} — ${rangeEnd.replace(/-/g, ".")}`),
+        footer_colophon: safeStr(copy.meta && copy.meta.footer_colophon, "ARCHIVE 2026"),
+        range_start: rangeStart,
+        range_end: rangeEnd,
+        days_in_range: daysInRange
+      },
+      overview: {
+        total_messages: totalMessages,
+        sent_messages: sentMessages,
+        received_messages: receivedMessages,
+        sent_pct: totalMessages > 0 ? Math.round((sentMessages / totalMessages) * 100) : 50,
+        total_chars: totalChars,
+        sent_chars: sentChars,
+        active_days: activeDays,
+        active_pct: Math.min(100, Math.round((activeDays / Math.max(1, daysInRange)) * 100)),
+        longest_streak: longestStreak,
+        unique_contacts: uniqueContacts,
+        unique_groups: uniqueGroups,
+        filehelper_messages: filehelperCount,
+        message_types: messageTypes
+      },
+      time: {
+        hourly,
+        hour_moods: hourMoods,
+        peak_hour: peakHour,
+        peak_hour_count: hourly[peakHour] || 0,
+        monthly,
+        peak_month: peakMonthObj,
+        peak_day: peakDayNorm,
+        latest_night: latestNorm,
+        earliest_morning: earliestNorm
+      },
+      people: {
+        top_contacts: topContacts,
+        top_groups: topGroups,
+        top_one: topContacts[0] || { name: "神秘好友", alias: "好友 A", total: 0, sent: 0, received: 0, peak_month: 1 },
+        nameAliasMap
+      },
+      language: {
+        keywords,
+        catchphrases,
+        laughter_count: laughterCount,
+        top_emojis: topEmojis,
+        quarterly
+      },
+      echoes: echoCards,
+      chapters: {
+        cover: { ...PLACEHOLDER_COPY.chapters.cover, ...(cCh.cover || {}) },
+        overview: { ...PLACEHOLDER_COPY.chapters.overview, ...(cCh.overview || {}) },
+        rhythm: { ...PLACEHOLDER_COPY.chapters.rhythm, ...(cCh.rhythm || {}) },
+        soulmate: { ...PLACEHOLDER_COPY.chapters.soulmate, ...(cCh.soulmate || {}) },
+        constellation: { ...PLACEHOLDER_COPY.chapters.constellation, ...(cCh.constellation || {}) },
+        lexicon: { ...PLACEHOLDER_COPY.chapters.lexicon, ...(cCh.lexicon || {}) },
+        timeline: { ...PLACEHOLDER_COPY.chapters.timeline, ...(cCh.timeline || {}) },
+        echoes: { ...PLACEHOLDER_COPY.chapters.echoes, ...(cCh.echoes || {}) },
+        persona: { ...PLACEHOLDER_COPY.chapters.persona, ...(cCh.persona || {}) }
+      },
+      persona,
+      poster_card: posterCard
+    };
+  }
+
+  global.WrappedAdapter = { normalizeDataset };
+})(window);
+
+
+/* ==========================================================================
+   Pure SVG / Canvas Interactive Visualizations & 9:16 Poster Generator
+   Apple-Style Light Aesthetic · Zero external CDN dependencies (100% offline)
+   ========================================================================== */
+
+(function (global) {
+  function fmtNum(n) {
+    return Number(n || 0).toLocaleString("zh-CN");
+  }
+
+  // Smooth animated counter
+  function animateCounter(el, target, duration = 900) {
+    if (!el) return;
+    const end = Number(target) || 0;
+    const startTime = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(end * eased);
+      el.textContent = fmtNum(current);
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = fmtNum(end);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Interactive 24-Hour Radial Clock (SVG — Apple Light Palette)
+  function renderHourlyClock(svgEl, hourly, selectedHour, onSelect) {
+    if (!svgEl) return;
+    const cx = 130;
+    const cy = 130;
+    const innerR = 46;
+    const maxBarLen = 58;
+    const maxVal = Math.max(1, ...hourly);
+
+    let html = `
+      <defs>
+        <radialGradient id="clockCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#f5f5f7"/>
+        </radialGradient>
+      </defs>
+      <circle cx="${cx}" cy="${cy}" r="${innerR + maxBarLen + 4}" fill="none" stroke="rgba(0,0,0,0.06)" stroke-dasharray="2 4"/>
+      <circle cx="${cx}" cy="${cy}" r="${innerR + maxBarLen * 0.5}" fill="none" stroke="rgba(0,0,0,0.05)"/>
+      <circle cx="${cx}" cy="${cy}" r="${innerR - 4}" fill="url(#clockCore)" stroke="rgba(0,0,0,0.09)"/>
+    `;
+
+    for (let h = 0; h < 24; h++) {
+      const angleDeg = h * 15 - 90;
+      const rad = (angleDeg * Math.PI) / 180;
+      const val = hourly[h] || 0;
+      const ratio = val / maxVal;
+      const len = Math.max(6, ratio * maxBarLen);
+
+      const x1 = cx + Math.cos(rad) * innerR;
+      const y1 = cy + Math.sin(rad) * innerR;
+      const x2 = cx + Math.cos(rad) * (innerR + len);
+      const y2 = cy + Math.sin(rad) * (innerR + len);
+
+      const isSelected = h === selectedHour;
+      const isNight = h >= 22 || h <= 4;
+      let color = isNight ? "#5856d6" : "#0071e3";
+      if (ratio > 0.82) color = "#ff375f";
+      if (isSelected) color = "#1d1d1f";
+
+      html += `
+        <line class="clock-bar" data-hour="${h}"
+          x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}"
+          x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"
+          stroke="${color}"
+          stroke-width="${isSelected ? 8 : 5.5}"
+          stroke-linecap="round"
+          opacity="${isSelected ? 1 : 0.78}"
+        />
+      `;
+
+      // Invisible wider hit area for mobile touch
+      const hx2 = cx + Math.cos(rad) * (innerR + maxBarLen + 10);
+      const hy2 = cy + Math.sin(rad) * (innerR + maxBarLen + 10);
+      html += `
+        <line class="clock-hit" data-hour="${h}"
+          x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}"
+          x2="${hx2.toFixed(1)}" y2="${hy2.toFixed(1)}"
+          stroke="transparent" stroke-width="14" style="cursor:pointer"
+        />
+      `;
+
+      if (h % 6 === 0) {
+        const lx = cx + Math.cos(rad) * (innerR + maxBarLen + 16);
+        const ly = cy + Math.sin(rad) * (innerR + maxBarLen + 16) + 3.5;
+        const label = `${String(h).padStart(2, "0")}:00`;
+        html += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#6e6e73" font-size="9.5" font-weight="600" font-family="ui-monospace, monospace">${label}</text>`;
+      }
+    }
+
+    const selLabel = `${String(selectedHour).padStart(2, "0")}:00`;
+    html += `
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#1d1d1f" font-size="16" font-weight="700" font-family="ui-monospace, monospace">${selLabel}</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#6e6e73" font-size="10.5" font-weight="500">${fmtNum(hourly[selectedHour] || 0)} 条</text>
+    `;
+
+    svgEl.setAttribute("viewBox", "0 0 260 260");
+    svgEl.innerHTML = html;
+
+    svgEl.querySelectorAll("[data-hour]").forEach(node => {
+      node.addEventListener("click", () => {
+        const h = parseInt(node.getAttribute("data-hour"), 10);
+        if (typeof onSelect === "function") onSelect(h);
+      });
+    });
+  }
+
+  // Interactive 12-Month Trend Bar + Smooth Curve Chart (SVG — Apple Light Palette)
+  function renderMonthlyChart(svgEl, monthly, selectedMonth, onSelect) {
+    if (!svgEl) return;
+    const W = 340;
+    const H = 148;
+    const padL = 8;
+    const padR = 8;
+    const padT = 16;
+    const padB = 24;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxVal = Math.max(1, ...monthly.map(m => m.total));
+    const slotW = plotW / 12;
+    const barW = Math.max(10, slotW * 0.56);
+
+    const points = monthly.map((m, i) => {
+      const x = padL + i * slotW + slotW / 2;
+      const barH = Math.max(4, (m.total / maxVal) * plotH);
+      const y = padT + plotH - barH;
+      return { x, y, barH, m };
+    });
+
+    let lineD = "";
+    points.forEach((p, i) => {
+      if (i === 0) {
+        lineD += `M ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+      } else {
+        const prev = points[i - 1];
+        const cpx = ((prev.x + p.x) / 2).toFixed(1);
+        lineD += ` C ${cpx} ${prev.y.toFixed(1)}, ${cpx} ${p.y.toFixed(1)}, ${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+      }
+    });
+
+    let html = `
+      <defs>
+        <linearGradient id="monthBarActive" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0071e3"/>
+          <stop offset="100%" stop-color="#5ac8fa" stop-opacity="0.85"/>
+        </linearGradient>
+      </defs>
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
+    `;
+
+    points.forEach(({ x, y, barH, m }) => {
+      const isSelected = m.month === selectedMonth;
+      const rx = (x - barW / 2).toFixed(1);
+      html += `
+        <g class="month-bar-group" data-month="${m.month}">
+          <rect x="${(x - slotW / 2).toFixed(1)}" y="${padT}" width="${slotW.toFixed(1)}" height="${plotH + padB}" fill="transparent"/>
+          <rect class="month-bar-rect"
+            x="${rx}" y="${y.toFixed(1)}"
+            width="${barW.toFixed(1)}" height="${barH.toFixed(1)}"
+            rx="4"
+            fill="${isSelected ? "url(#monthBarActive)" : "rgba(0,113,227,0.16)"}"
+          />
+          <text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle"
+            fill="${isSelected ? "#0071e3" : "#6e6e73"}"
+            font-size="10" font-weight="${isSelected ? "700" : "500"}"
+            font-family="ui-monospace, monospace">${m.month}</text>
+        </g>
+      `;
+    });
+
+    html += `<path d="${lineD}" fill="none" stroke="rgba(0,113,227,0.45)" stroke-width="1.8" pointer-events="none"/>`;
+
+    const activePt = points.find(p => p.m.month === selectedMonth);
+    if (activePt) {
+      html += `
+        <circle cx="${activePt.x.toFixed(1)}" cy="${activePt.y.toFixed(1)}" r="4.5" fill="#ffffff" stroke="#0071e3" stroke-width="2.2" pointer-events="none"/>
+      `;
+    }
+
+    svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svgEl.innerHTML = html;
+
+    svgEl.querySelectorAll("[data-month]").forEach(node => {
+      node.addEventListener("click", () => {
+        const m = parseInt(node.getAttribute("data-month"), 10);
+        if (typeof onSelect === "function") onSelect(m);
+      });
+    });
+  }
+
+  // Crisp Apple-Palette Confetti / Sparkle Burst on Canvas
+  function fireSparkles(canvasEl) {
+    if (!canvasEl) return;
+    const rect = canvasEl.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvasEl.width = rect.width * dpr;
+    canvasEl.height = rect.height * dpr;
+    const ctx = canvasEl.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const colors = ["#0071e3", "#ff375f", "#ff9500", "#34c759", "#af52de"];
+    const particles = [];
+    const cx = rect.width / 2;
+    const cy = rect.height * 0.42;
+
+    for (let i = 0; i < 46; i++) {
+      const angle = (Math.PI * 2 * i) / 46 + (Math.random() - 0.5) * 0.35;
+      const speed = 2.2 + Math.random() * 4.8;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1.5,
+        size: 3.5 + Math.random() * 4,
+        color: colors[i % colors.length],
+        alpha: 1,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.2
+      });
+    }
+
+    let frame = 0;
+    function step() {
+      frame++;
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      let alive = false;
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.11;
+        p.vx *= 0.985;
+        p.rot += p.vrot;
+        p.alpha -= 0.017;
+        if (p.alpha > 0) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+      });
+      if (alive && frame < 95) {
+        requestAnimationFrame(step);
+      } else {
+        ctx.clearRect(0, 0, rect.width, rect.height);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+    const chars = Array.from(String(text || ""));
+    let line = "";
+    let lineCount = 0;
+    let curY = y;
+    for (let i = 0; i < chars.length; i++) {
+      const test = line + chars[i];
+      if (ctx.measureText(test).width > maxWidth && line) {
+        ctx.fillText(line, x, curY);
+        line = chars[i];
+        curY += lineHeight;
+        lineCount++;
+        if (lineCount >= maxLines - 1) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && lineCount < maxLines) {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  // Generate 1080x1920 (9:16) Apple-Style Light Poster on Canvas
+  function renderPosterToCanvas(canvasEl, data, privacyMode) {
+    const W = 1080;
+    const H = 1920;
+    canvasEl.width = W;
+    canvasEl.height = H;
+    const ctx = canvasEl.getContext("2d");
+
+    // Light Apple Canvas Background
+    ctx.fillStyle = "#f5f5f7";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle Apple pastel corner glows
+    const g1 = ctx.createRadialGradient(880, 220, 40, 880, 220, 720);
+    g1.addColorStop(0, "rgba(0, 113, 227, 0.14)");
+    g1.addColorStop(1, "rgba(245, 245, 247, 0)");
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
+
+    const g2 = ctx.createRadialGradient(180, 1620, 40, 180, 1620, 680);
+    g2.addColorStop(0, "rgba(255, 149, 0, 0.11)");
+    g2.addColorStop(1, "rgba(245, 245, 247, 0)");
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle outer hairline frame
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.08)";
+    ctx.lineWidth = 2;
+    roundRect(ctx, 48, 48, W - 96, H - 96, 40);
+    ctx.stroke();
+
+    // Header issue bar
+    ctx.fillStyle = "#6e6e73";
+    ctx.font = '600 25px ui-monospace, Menlo, monospace';
+    ctx.fillText("2026 CHAT YEAR-IN-REVIEW", 96, 132);
+    ctx.textAlign = "right";
+    ctx.fillText(`${data.meta.range_start} — ${data.meta.range_end}`, W - 96, 132);
+    ctx.textAlign = "left";
+
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.08)";
+    ctx.beginPath();
+    ctx.moveTo(96, 160);
+    ctx.lineTo(W - 96, 160);
+    ctx.stroke();
+
+    // Big Title
+    ctx.fillStyle = "#0071e3";
+    ctx.font = '700 32px -apple-system, "PingFang SC", sans-serif';
+    const posterTitle = privacyMode
+      ? "我的 2026 聊天年度人格"
+      : ((data.poster_card && data.poster_card.title) || "我的 2026 聊天年度签");
+    ctx.fillText(posterTitle, 96, 234);
+
+    ctx.fillStyle = "#1d1d1f";
+    ctx.font = '700 68px -apple-system, "PingFang SC", sans-serif';
+    const personaName = (data.poster_card && data.poster_card.persona_name) || (data.persona && data.persona.archetype_name) || "2026 年度聊天签";
+    const nextY = drawWrappedText(ctx, personaName, 96, 330, W - 192, 90, 2);
+
+    // Trait pills
+    let pillX = 96;
+    const pillY = nextY + 14;
+    ctx.font = '600 26px -apple-system, "PingFang SC", sans-serif';
+    ((data.persona && data.persona.traits) || []).slice(0, 3).forEach(traitObj => {
+      const trait = typeof traitObj === "string" ? traitObj : (traitObj && traitObj.label) || "";
+      if (!trait) return;
+      const tw = ctx.measureText(trait).width + 44;
+      ctx.fillStyle = "rgba(0, 113, 227, 0.1)";
+      ctx.strokeStyle = "rgba(0, 113, 227, 0.24)";
+      ctx.lineWidth = 2;
+      roundRect(ctx, pillX, pillY, tw, 54, 27);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#005bb5";
+      ctx.fillText(trait, pillX + 22, pillY + 36);
+      pillX += tw + 16;
+    });
+
+    // Main Stats Card (White Apple Card)
+    const card1Y = pillY + 94;
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.07)";
+    ctx.lineWidth = 2;
+    roundRect(ctx, 96, card1Y, W - 192, 340, 32);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#6e6e73";
+    ctx.font = '600 28px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText("全年累计消息", 142, card1Y + 68);
+
+    ctx.fillStyle = "#1d1d1f";
+    ctx.font = '700 96px -apple-system, "SF Pro Display", sans-serif';
+    ctx.fillText(fmtNum(data.overview.total_messages), 142, card1Y + 174);
+
+    ctx.fillStyle = "#0071e3";
+    ctx.font = '600 30px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`活跃 ${data.overview.active_days} 天 · 最长连聊 ${data.overview.longest_streak} 天`, 142, card1Y + 244);
+
+    ctx.fillStyle = "#6e6e73";
+    ctx.font = '500 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`亲手写下 ${fmtNum(data.overview.sent_chars || data.overview.total_chars)} 字 · 连接 ${data.overview.unique_contacts} 位好友`, 142, card1Y + 296);
+
+    // 2-Column Highlights
+    const card2Y = card1Y + 376;
+    const halfW = (W - 192 - 28) / 2;
+
+    // Left: #1 Contact
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "rgba(0, 113, 227, 0.2)";
+    roundRect(ctx, 96, card2Y, halfW, 250, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#0071e3";
+    ctx.font = '600 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText("年度最默契的人", 132, card2Y + 62);
+
+    const topName = privacyMode ? data.people.top_one.alias : data.people.top_one.name;
+    ctx.fillStyle = "#1d1d1f";
+    ctx.font = '700 46px -apple-system, "PingFang SC", sans-serif';
+    drawWrappedText(ctx, topName, 132, card2Y + 132, halfW - 72, 56, 1);
+
+    ctx.fillStyle = "#6e6e73";
+    ctx.font = '600 26px ui-monospace, monospace';
+    ctx.fillText(`${fmtNum(data.people.top_one.total)} 条对话`, 132, card2Y + 202);
+
+    // Right: Peak Hour & Month
+    const rightX = 96 + halfW + 28;
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.07)";
+    roundRect(ctx, rightX, card2Y, halfW, 250, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#248a3d";
+    ctx.font = '600 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText("最热聊的时刻", rightX + 36, card2Y + 62);
+
+    ctx.fillStyle = "#1d1d1f";
+    ctx.font = '700 50px ui-monospace, monospace';
+    ctx.fillText(`${String(data.time.peak_hour).padStart(2, "0")}:00`, rightX + 36, card2Y + 134);
+
+    ctx.fillStyle = "#6e6e73";
+    ctx.font = '500 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText(`巅峰月份：${data.time.peak_month.label}`, rightX + 36, card2Y + 202);
+
+    // Keywords Card
+    const card3Y = card2Y + 286;
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.07)";
+    roundRect(ctx, 96, card3Y, W - 192, 236, 28);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#6e6e73";
+    ctx.font = '600 26px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillText("2026 年度高频词", 136, card3Y + 62);
+
+    const topWords = data.language.keywords.slice(0, 5).map(k => k.word).join("  ·  ");
+    ctx.fillStyle = "#1d1d1f";
+    ctx.font = '700 42px -apple-system, "PingFang SC", sans-serif';
+    drawWrappedText(ctx, topWords, 136, card3Y + 134, W - 272, 56, 2);
+
+    // Closing editorial quote
+    const quoteY = card3Y + 306;
+    ctx.fillStyle = "#0071e3";
+    roundRect(ctx, 96, quoteY - 30, 8, 96, 4);
+    ctx.fill();
+
+    ctx.fillStyle = "#515154";
+    ctx.font = '500 32px -apple-system, "PingFang SC", sans-serif';
+    const summaryText = (data.poster_card && data.poster_card.one_liner) || (data.persona && data.persona.summary) || "";
+    drawWrappedText(ctx, summaryText, 132, quoteY + 6, W - 230, 48, 3);
+
+    // Footer
+    ctx.fillStyle = "#86868b";
+    ctx.font = '600 24px ui-monospace, monospace';
+    ctx.fillText(privacyMode ? "PRIVACY MODE · 隐私保护已开启" : "2026 CHAT WRAPPED · OFFLINE ARCHIVE", 96, H - 102);
+
+    return canvasEl.toDataURL("image/png");
+  }
+
+  global.WrappedCharts = {
+    fmtNum,
+    animateCounter,
+    renderHourlyClock,
+    renderMonthlyChart,
+    fireSparkles,
+    renderPosterToCanvas
+  };
+})(window);
+
+
+/* ==========================================================================
+   2026 Chat Wrapped — Main Interactive Controller
+   Story Mode (9 chapters) + Explorer Dashboard + Privacy Mode + 9:16 Poster
+   ========================================================================== */
+
+(function () {
+  const { normalizeDataset } = window.WrappedAdapter;
+  const {
+    fmtNum,
+    animateCounter,
+    renderHourlyClock,
+    renderMonthlyChart,
+    fireSparkles,
+    renderPosterToCanvas
+  } = window.WrappedCharts;
+
+  const data = normalizeDataset(
+    window.__WRAPPED_STATS__ || null,
+    window.__WRAPPED_HIGHLIGHTS__ || null,
+    window.__WRAPPED_COPY__ || null
+  );
+
+  const CHAPTER_COUNT = 9;
+  const AMBIENTS = [
+    "radial-gradient(circle at 80% 12%, rgba(0,113,227,0.09), transparent 52%), radial-gradient(circle at 12% 88%, rgba(255,149,0,0.07), transparent 55%)",
+    "radial-gradient(circle at 18% 18%, rgba(0,113,227,0.08), transparent 52%), radial-gradient(circle at 82% 82%, rgba(88,86,214,0.07), transparent 55%)",
+    "radial-gradient(circle at 50% 15%, rgba(52,199,89,0.08), transparent 55%), radial-gradient(circle at 80% 85%, rgba(0,113,227,0.07), transparent 50%)",
+    "radial-gradient(circle at 50% 25%, rgba(255,55,95,0.08), transparent 56%), radial-gradient(circle at 20% 82%, rgba(0,113,227,0.08), transparent 50%)",
+    "radial-gradient(circle at 80% 20%, rgba(255,149,0,0.08), transparent 52%), radial-gradient(circle at 20% 85%, rgba(52,199,89,0.07), transparent 52%)",
+    "radial-gradient(circle at 22% 22%, rgba(0,113,227,0.09), transparent 52%), radial-gradient(circle at 80% 78%, rgba(175,82,222,0.07), transparent 52%)",
+    "radial-gradient(circle at 72% 18%, rgba(0,113,227,0.09), transparent 52%), radial-gradient(circle at 20% 82%, rgba(255,149,0,0.07), transparent 55%)",
+    "radial-gradient(circle at 20% 28%, rgba(88,86,214,0.08), transparent 52%), radial-gradient(circle at 84% 80%, rgba(0,113,227,0.07), transparent 52%)",
+    "radial-gradient(circle at 50% 18%, rgba(0,113,227,0.10), transparent 56%), radial-gradient(circle at 50% 86%, rgba(88,86,214,0.07), transparent 56%)"
+  ];
+
+  const state = {
+    mode: "story", // "story" | "dashboard"
+    chapter: 0,
+    privacy: false,
+    revealed: false,
+    selectedHour: data.time.peak_hour,
+    selectedMonth: data.time.peak_month.month,
+    selectedWordIdx: 0,
+    networkTab: "contacts", // "contacts" | "groups"
+    showAllRanks: false
+  };
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escBr(str) {
+    return esc(str).replace(/\n/g, "<br>");
+  }
+
+  function displayName(name, fallbackAlias) {
+    if (!state.privacy) return name;
+    if (fallbackAlias) return fallbackAlias;
+    if (data.people.nameAliasMap[name]) return data.people.nameAliasMap[name];
+    return "某位好友";
+  }
+
+  // ========================================================================
+  // Render Story Chapters (0..8)
+  // ========================================================================
+  function renderProgressTrack() {
+    const track = document.getElementById("progress-track");
+    if (!track) return;
+    track.innerHTML = Array.from({ length: CHAPTER_COUNT }, (_, i) => {
+      const cls = i < state.chapter ? "done" : i === state.chapter ? "active" : "";
+      return `<div class="progress-seg ${cls}" data-goto="${i}" role="button" aria-label="第 ${i + 1} 章"><div class="progress-seg-fill"></div></div>`;
+    }).join("");
+    track.querySelectorAll("[data-goto]").forEach(el => {
+      el.addEventListener("click", () => goToChapter(parseInt(el.getAttribute("data-goto"), 10)));
+    });
+  }
+
+  function renderRankRows(list, limit) {
+    const slice = limit ? list.slice(0, limit) : list;
+    const maxTotal = Math.max(1, ...list.map(x => x.total));
+    return slice.map(item => {
+      const name = state.privacy ? item.alias : item.name;
+      const sentW = item.total > 0 ? Math.round((item.sent / item.total) * 100) : 50;
+      const recvW = 100 - sentW;
+      const relWidth = Math.max(14, Math.round((item.total / maxTotal) * 100));
+      return `
+        <div class="rank-item">
+          <div class="rank-top">
+            <div class="rank-left">
+              <span class="rank-num">${item.rank}</span>
+              <span class="rank-name ${state.privacy ? "privacy-masked" : ""}">${esc(name)}</span>
+              <span class="rank-meta">${item.peak_month}月最热</span>
+            </div>
+            <span class="rank-count">${fmtNum(item.total)} 条</span>
+          </div>
+          <div class="rank-bar-bg">
+            <div style="width:${relWidth}%;display:flex;height:100%;">
+              <div class="rank-bar-sent" style="width:${sentW}%" title="发出 ${fmtNum(item.sent)}"></div>
+              <div class="rank-bar-recv" style="width:${recvW}%" title="收到 ${fmtNum(item.received)}"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderTypeBreakdownHTML() {
+    const types = data.overview.message_types;
+    const sum = Math.max(1, types.reduce((a, b) => a + b.count, 0));
+    const stack = types.map(t => {
+      const pct = Math.max(2, (t.count / sum) * 100);
+      return `<div class="type-seg" style="width:${pct.toFixed(1)}%;background:${t.color}" title="${esc(t.label)}: ${fmtNum(t.count)}"></div>`;
+    }).join("");
+    const items = types.slice(0, 6).map(t => `
+      <div class="type-item">
+        <div class="type-item-left">
+          <span class="type-dot" style="background:${t.color}"></span>
+          <span>${esc(t.label)}</span>
+        </div>
+        <span class="type-val">${fmtNum(t.count)}</span>
+      </div>
+    `).join("");
+    return `<div class="type-stack">${stack}</div><div class="type-list">${items}</div>`;
+  }
+
+  function buildStorySlides() {
+    const stage = document.getElementById("story-slides");
+    const ch = data.chapters;
+    const ov = data.overview;
+    const top1 = data.people.top_one;
+    const top1Name = state.privacy ? top1.alias : top1.name;
+    const top1Initial = Array.from(top1Name)[0] || "★";
+    const top1SentPct = top1.total > 0 ? Math.round((top1.sent / top1.total) * 100) : 50;
+
+    const latest = data.time.latest_night || {};
+    const earliest = data.time.earliest_morning || {};
+    const peakDay = data.time.peak_day || {};
+
+    const coverKickerClean = (ch.cover.kicker || "ARCHIVE").replace(/\s*·\s*2026$/, "");
+    const charValDisplay = ov.sent_chars > 0
+      ? (ov.sent_chars >= 10000 ? (ov.sent_chars / 10000).toFixed(1) + "万" : fmtNum(ov.sent_chars))
+      : (ov.total_chars >= 10000 ? (ov.total_chars / 10000).toFixed(1) + "万" : fmtNum(ov.total_chars));
+    const charLabelDisplay = ov.sent_chars > 0 ? "亲手敲下" : "总字数";
+
+    const slidesHTML = [
+      // 0: Cover
+      `
+      <section class="story-slide" data-chapter="0">
+        <div class="cover-wrap">
+          <div class="cover-issue">
+            <span>${esc(coverKickerClean)}</span>
+            <span>${esc(data.meta.period_label)}</span>
+          </div>
+          <div class="cover-center">
+            <div class="cover-year">20<span>26</span></div>
+            <h1 class="cover-title">${escBr(ch.cover.headline)}</h1>
+            <p class="cover-subtitle">${esc(ch.cover.subline)}</p>
+            <div class="cover-stamp">
+              <span>●</span>
+              <span>${esc(ch.cover.opening_note)} · 共 ${fmtNum(ov.total_messages)} 条记录</span>
+            </div>
+          </div>
+          <div>
+            <button class="cta-start" id="btn-start-story">
+              <span>${esc(ch.cover.cta_label || "拆封 2026 聊天档案")}</span>
+              <span>→</span>
+            </button>
+            <div class="cover-hint">上下滑动 / 点击按钮翻页 · 右上角可随时开启隐私模式</div>
+          </div>
+        </div>
+      </section>
+      `,
+
+      // 1: Overview
+      `
+      <section class="story-slide" data-chapter="1">
+        <div class="eyebrow">${esc(ch.overview.kicker)}</div>
+        <h2 class="chapter-title">${esc(ch.overview.headline)}</h2>
+        <p class="chapter-lead">${esc(ch.overview.subline)}</p>
+
+        <div class="card card-accent">
+          <div class="mini-stat-label">2026 累计收发消息</div>
+          <div>
+            <span class="stat-hero" data-count-to="${ov.total_messages}">${fmtNum(ov.total_messages)}</span>
+            <span class="stat-unit">条</span>
+          </div>
+          <div class="balance-bar-wrap">
+            <div class="balance-labels">
+              <span>发出 ${fmtNum(ov.sent_messages)} (${ov.sent_pct}%)</span>
+              <span>收到 ${fmtNum(ov.received_messages)} (${100 - ov.sent_pct}%)</span>
+            </div>
+            <div class="balance-track">
+              <div class="balance-sent" style="width:${ov.sent_pct}%"></div>
+              <div class="balance-recv" style="width:${100 - ov.sent_pct}%"></div>
+            </div>
+          </div>
+          <div class="text-sm text-muted mt-2">${esc(ch.overview.ratio_insight)}</div>
+        </div>
+
+        <div class="stat-grid-3 mt-2">
+          <div class="mini-stat">
+            <div class="mini-stat-label">${charLabelDisplay}</div>
+            <div class="mini-stat-val">${charValDisplay}</div>
+            <div class="mini-stat-sub">${esc(ch.overview.char_comparison && ch.overview.char_comparison.value_text)}</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">活跃天数</div>
+            <div class="mini-stat-val">${ov.active_days}<span style="font-size:12px;color:var(--text-muted)">/${data.meta.days_in_range}</span></div>
+            <div class="mini-stat-sub">覆盖 ${ov.active_pct}%</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">最长连聊</div>
+            <div class="mini-stat-val">${ov.longest_streak} 天</div>
+            <div class="mini-stat-sub">${ov.unique_contacts} 人 · ${ov.unique_groups} 群</div>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <div class="mini-stat-label">消息形态分布</div>
+          ${renderTypeBreakdownHTML()}
+          ${ch.overview.char_comparison && ch.overview.char_comparison.witty_note ? `<div class="text-sm text-muted mt-2">${esc(ch.overview.char_comparison.witty_note)}</div>` : ""}
+        </div>
+      </section>
+      `,
+
+      // 2: Rhythm (24h Clock)
+      `
+      <section class="story-slide" data-chapter="2">
+        <div class="eyebrow">${esc(ch.rhythm.kicker)}</div>
+        <h2 class="chapter-title">${escBr(ch.rhythm.headline)}</h2>
+        <p class="chapter-lead">${esc(ch.rhythm.subline)}</p>
+
+        <div class="card clock-card">
+          <svg id="story-clock-svg" class="clock-svg" aria-label="24小时聊天分布图"></svg>
+          <div class="clock-inspector" id="story-clock-inspector"></div>
+        </div>
+
+        <div class="stat-grid-2 mt-2">
+          <div class="mini-stat">
+            <div class="mini-stat-label">最晚一次深夜对话</div>
+            <div class="mini-stat-val text-vermilion">${esc(latest.time || "03:00")}</div>
+            <div class="mini-stat-sub">${esc(latest.date || "")} · ${esc(displayName(latest.contact || "好友", latest.contact_masked))}</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">最早一次清晨开机</div>
+            <div class="mini-stat-val text-amber">${esc(earliest.time || "06:00")}</div>
+            <div class="mini-stat-sub">${esc(earliest.date || "")} · ${esc(displayName(earliest.contact || "好友", earliest.contact_masked))}</div>
+          </div>
+        </div>
+
+        <div class="card card-amber mt-2">
+          <div class="mini-stat-label">年度最热聊的一天 · ${esc(peakDay.date || "")}</div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+            <span style="font-family:var(--font-serif);font-size:22px;font-weight:700;color:var(--accent-cream);">${fmtNum(peakDay.count || 0)} 条消息</span>
+            <span class="text-sm text-amber">${esc(ch.rhythm.chronotype_badge)}</span>
+          </div>
+          <div class="text-sm mt-2" style="color:var(--text-secondary)">${esc(ch.rhythm.peak_day_caption)}</div>
+        </div>
+      </section>
+      `,
+
+      // 3: Soulmate (#1 Reveal)
+      `
+      <section class="story-slide" data-chapter="3">
+        <div class="eyebrow">${esc(ch.soulmate.kicker)}</div>
+        <h2 class="chapter-title">${esc(ch.soulmate.headline)}</h2>
+        <p class="chapter-lead">${esc(ch.soulmate.subline)}</p>
+
+        <div class="reveal-card ${state.revealed ? "revealed" : ""}" id="soulmate-reveal-card">
+          <canvas class="reveal-confetti" id="reveal-confetti-canvas"></canvas>
+          <div class="reveal-avatar">${esc(top1Initial)}</div>
+          <div class="reveal-name ${state.privacy ? "privacy-masked" : ""}">${esc(top1Name)}</div>
+          <div class="text-sm text-muted">${state.revealed ? esc(ch.soulmate.reveal_headline) : esc(ch.soulmate.mystery_prompt)}</div>
+
+          <div class="reveal-clues">
+            ${(ch.soulmate.clues || []).map(c => `<span class="clue-chip">${esc(c)}</span>`).join("")}
+          </div>
+
+          <button class="reveal-btn" id="btn-reveal-top1">${esc(ch.soulmate.reveal_button_label || "点击揭晓 TA 的名字")}</button>
+
+          <div class="reveal-details">
+            <div class="balance-bar-wrap">
+              <div class="balance-labels">
+                <span>你发出 ${fmtNum(top1.sent)} (${top1SentPct}%)</span>
+                <span>TA 回复 ${fmtNum(top1.received)} (${100 - top1SentPct}%)</span>
+              </div>
+              <div class="balance-track">
+                <div class="balance-sent" style="width:${top1SentPct}%"></div>
+                <div class="balance-recv" style="width:${100 - top1SentPct}%"></div>
+              </div>
+            </div>
+            <div class="card mt-3" style="background:rgba(245,245,247,0.9);box-shadow:none;">
+              <div style="font-family:var(--font-serif);font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">共 ${fmtNum(top1.total)} 条 · ${top1.peak_month}月最热</div>
+              <div class="text-sm" style="color:var(--text-secondary)">${esc(ch.soulmate.dedication)}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      `,
+
+      // 4: Constellation (Top Contacts / Top Groups + Filehelper)
+      `
+      <section class="story-slide" data-chapter="4">
+        <div class="eyebrow">${esc(ch.constellation.kicker)}</div>
+        <h2 class="chapter-title">${esc(ch.constellation.headline)}</h2>
+        <p class="chapter-lead">${esc(ch.constellation.subline)}</p>
+
+        <div class="seg-tabs">
+          <button class="seg-tab ${state.networkTab === "contacts" ? "active" : ""}" data-net-tab="contacts">${esc(ch.constellation.contacts_tab_label || "私聊好友榜")}</button>
+          <button class="seg-tab ${state.networkTab === "groups" ? "active" : ""}" data-net-tab="groups">${esc(ch.constellation.groups_tab_label || "热聊群聊榜")}</button>
+        </div>
+
+        <div class="text-sm text-muted" style="margin-bottom:10px;line-height:1.5;">
+          ${esc(
+            state.networkTab === "contacts"
+              ? (state.privacy && ch.constellation.contacts_insight_masked ? ch.constellation.contacts_insight_masked : ch.constellation.contacts_insight)
+              : (state.privacy && ch.constellation.groups_insight_masked ? ch.constellation.groups_insight_masked : ch.constellation.groups_insight)
+          )}
+        </div>
+
+        <div class="rank-list" id="story-rank-list">
+          ${renderRankRows(state.networkTab === "contacts" ? data.people.top_contacts : data.people.top_groups, state.showAllRanks ? 15 : 5)}
+        </div>
+
+        <button class="btn-secondary mt-2" id="btn-toggle-ranks" style="padding:8px 12px;font-size:12.5px;">
+          ${state.showAllRanks ? "收起榜单" : "展开更多排名 ↓"}
+        </button>
+
+        ${ov.filehelper_messages > 0 ? `
+        <div class="card card-jade mt-2">
+          <div class="mini-stat-label text-jade">${esc(ch.constellation.filehelper_card && ch.constellation.filehelper_card.title)}</div>
+          <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--accent-cream);margin:2px 0 4px;">
+            ${esc(ch.constellation.filehelper_card && ch.constellation.filehelper_card.headline) || `共发送 ${fmtNum(ov.filehelper_messages)} 条`}
+          </div>
+          <div class="text-sm" style="color:var(--text-secondary)">${esc(ch.constellation.filehelper_card && ch.constellation.filehelper_card.caption)}</div>
+        </div>
+        ` : ""}
+      </section>
+      `,
+
+      // 5: Lexicon (Word Cloud, Catchphrases, Laughter, Quarterly Shift)
+      `
+      <section class="story-slide" data-chapter="5">
+        <div class="eyebrow">${esc(ch.lexicon.kicker)}</div>
+        <h2 class="chapter-title">${esc(ch.lexicon.headline)}</h2>
+        <p class="chapter-lead">${esc(ch.lexicon.subline)}</p>
+
+        <div class="card">
+          <div class="bubble-cloud" id="story-word-cloud">
+            ${data.language.keywords.slice(0, 14).map((kw, i) => `
+              <button class="word-bubble tier-${kw.tier} ${i === state.selectedWordIdx ? "selected" : ""}" data-word-idx="${i}">
+                <span>${esc(kw.word)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="word-detail-box" id="story-word-detail"></div>
+        </div>
+
+        <div class="card mt-2">
+          <div class="mini-stat-label">${esc(ch.lexicon.catchphrase_intro || "年度口头禅")} · 笑声指数 ${fmtNum(data.language.laughter_count)} 次</div>
+          <div class="catchphrase-row">
+            ${data.language.catchphrases.slice(0, 5).map(c => `<span class="catch-pill">「${esc(c.phrase)}」 ${fmtNum(c.count)}</span>`).join("")}
+          </div>
+          <div class="text-sm mt-2" style="color:var(--text-secondary)">${esc(ch.lexicon.laughter_caption)}</div>
+        </div>
+
+        <div class="quarter-grid">
+          ${data.language.quarterly.slice(0, 4).map(q => `
+            <div class="quarter-card">
+              <div class="quarter-head">
+                <span class="quarter-tag">${esc(q.quarter)}</span>
+                <span class="quarter-theme">${esc(q.theme)}</span>
+              </div>
+              <div class="quarter-note">${esc(q.note)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+      `,
+
+      // 6: Timeline (12-Month Chart + Detail Memory Card)
+      `
+      <section class="story-slide" data-chapter="6">
+        <div class="eyebrow">${esc(ch.timeline.kicker)}</div>
+        <h2 class="chapter-title">${esc(ch.timeline.headline)}</h2>
+        <p class="chapter-lead">${esc(ch.timeline.subline)}</p>
+
+        <div class="card">
+          <svg id="story-month-svg" class="month-chart-svg" aria-label="12个月消息趋势图"></svg>
+          <div class="month-pills" id="story-month-pills">
+            ${data.time.monthly.map(m => `
+              <button class="month-pill ${m.month === state.selectedMonth ? "active" : ""}" data-month-pill="${m.month}">${m.month}月</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="month-memory-card" id="story-month-detail"></div>
+      </section>
+      `,
+
+      // 7: Echoes (Memorable Privacy-Safe Quotes)
+      `
+      <section class="story-slide" data-chapter="7">
+        <div class="eyebrow">${esc(ch.echoes.kicker)}</div>
+        <h2 class="chapter-title">${esc(ch.echoes.headline)}</h2>
+        <p class="chapter-lead">${esc(ch.echoes.subline)}</p>
+
+        <div class="echo-list">
+          ${data.echoes.slice(0, 4).map(card => `
+            <article class="echo-slip">
+              <div class="echo-meta">
+                <span class="echo-tag">${esc(card.tag)}</span>
+                <span>${esc(card.date)} · ${esc(state.privacy ? (card.speaker_context_masked || "隐私对话") : card.speaker_context)}</span>
+              </div>
+              <div class="echo-quote">“${esc(card.quote)}”</div>
+              <div class="echo-note">${esc(card.editorial_note)}</div>
+            </article>
+          `).join("")}
+        </div>
+      </section>
+      `,
+
+      // 8: Persona + 9:16 Poster CTA
+      `
+      <section class="story-slide" data-chapter="8">
+        <div class="eyebrow">${esc(ch.persona.kicker)}</div>
+        <h2 class="chapter-title">${esc(ch.persona.headline)}</h2>
+
+        <div class="persona-card">
+          <span class="persona-badge">${esc(data.persona.archetype_code)}</span>
+          <div class="persona-title">${esc(data.persona.archetype_name)}</div>
+          <div class="text-sm text-amber" style="margin-bottom:8px;">${esc(data.persona.tagline)}</div>
+          <div class="text-sm" style="color:var(--text-secondary)">${esc(data.persona.summary)}</div>
+
+          <div class="persona-traits">
+            ${data.persona.traits.slice(0, 3).map(t => `<span class="trait-tag">${esc(typeof t === "string" ? t : t.label)}</span>`).join("")}
+          </div>
+
+          <div class="dim-list">
+            ${data.persona.dimensions.slice(0, 4).map(d => `
+              <div class="dim-row">
+                <span class="dim-label">${esc(d.label)}</span>
+                <div class="dim-track"><div class="dim-fill" style="width:${Math.min(100, Math.max(10, Number(d.score) || 75))}%"></div></div>
+                <span class="dim-score">${Number(d.score) || 75}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          ${data.persona.lucky_2027_note ? `<div class="text-sm mt-3" style="color:var(--accent-cream);border-top:1px solid var(--border-subtle);padding-top:10px;">${esc(data.persona.lucky_2027_note)}</div>` : ""}
+        </div>
+
+        <div class="action-stack">
+          <button class="cta-start" id="btn-open-poster">生成 9:16 年度总结海报</button>
+          <div class="stat-grid-2">
+            <button class="btn-secondary" id="btn-enter-dashboard">进入数据全景版</button>
+            <button class="btn-secondary" id="btn-replay-story">从头再看一遍</button>
+          </div>
+        </div>
+      </section>
+      `
+    ];
+
+    stage.innerHTML = slidesHTML.join("");
+    bindStoryInteractions();
+    updateActiveSlide(false);
+  }
+
+  function updateClockInspector(prefix) {
+    const h = state.selectedHour;
+    const count = data.time.hourly[h] || 0;
+    const sum = Math.max(1, data.time.hourly.reduce((a, b) => a + b, 0));
+    const pct = ((count / sum) * 100).toFixed(1);
+    const mood = data.time.hour_moods[String(h)] || data.time.hour_moods[h] || "日常对话时段";
+    const el = document.getElementById(`${prefix}-clock-inspector`);
+    if (el) {
+      el.innerHTML = `
+        <div>
+          <div class="clock-hour-badge">${String(h).padStart(2, "0")}:00 — ${String((h + 1) % 24).padStart(2, "0")}:00</div>
+          <div class="clock-mood">${esc(mood)}</div>
+        </div>
+        <div class="clock-count">${fmtNum(count)} 条<div class="text-muted" style="font-size:11px;font-weight:400;">占比 ${pct}%</div></div>
+      `;
+    }
+    const svg = document.getElementById(`${prefix}-clock-svg`);
+    if (svg) {
+      renderHourlyClock(svg, data.time.hourly, h, nextH => {
+        state.selectedHour = nextH;
+        updateClockInspector("story");
+        updateClockInspector("dash");
+      });
+    }
+  }
+
+  function updateWordInspector(prefix) {
+    const kw = data.language.keywords[state.selectedWordIdx] || data.language.keywords[0];
+    if (!kw) return;
+    const box = document.getElementById(`${prefix}-word-detail`);
+    if (box) {
+      box.innerHTML = `
+        <div>
+          <strong style="color:var(--accent-cream);">「${esc(kw.word)}」</strong>
+          <div style="margin-top:2px;">${esc(kw.note)}</div>
+        </div>
+        <span style="font-family:var(--font-mono);color:var(--accent-amber);white-space:nowrap;font-weight:700;">${fmtNum(kw.count)} 次</span>
+      `;
+    }
+    const cloud = document.getElementById(`${prefix}-word-cloud`);
+    if (cloud) {
+      cloud.querySelectorAll("[data-word-idx]").forEach(btn => {
+        const idx = parseInt(btn.getAttribute("data-word-idx"), 10);
+        btn.classList.toggle("selected", idx === state.selectedWordIdx);
+      });
+    }
+  }
+
+  function updateMonthInspector(prefix) {
+    const mObj = data.time.monthly.find(x => x.month === state.selectedMonth) || data.time.monthly[0];
+    if (!mObj) return;
+    const detail = document.getElementById(`${prefix}-month-detail`);
+    if (detail) {
+      const topC = mObj.top_contact ? ` · 热聊：${displayName(mObj.top_contact, mObj.top_contact_masked)}` : "";
+      const cap = (state.privacy && mObj.caption_masked) ? mObj.caption_masked : mObj.caption;
+      detail.innerHTML = `
+        <div class="month-memory-header">
+          <div class="month-memory-title">${esc(mObj.label)} · ${esc(mObj.keyword)}</div>
+          <div class="month-memory-count">${fmtNum(mObj.total)} 条</div>
+        </div>
+        <div style="font-size:13.5px;font-weight:600;color:var(--text-primary);margin-bottom:4px;">${esc(mObj.headline)}${esc(topC)}</div>
+        <div class="text-sm" style="color:var(--text-secondary);">${esc(cap)}</div>
+        ${mObj.quote ? `<div class="month-memory-quote">“${esc(mObj.quote)}”</div>` : ""}
+      `;
+    }
+    const svg = document.getElementById(`${prefix}-month-svg`);
+    if (svg) {
+      renderMonthlyChart(svg, data.time.monthly, state.selectedMonth, nextM => {
+        state.selectedMonth = nextM;
+        updateMonthInspector("story");
+        updateMonthInspector("dash");
+      });
+    }
+    const pills = document.getElementById(`${prefix}-month-pills`);
+    if (pills) {
+      pills.querySelectorAll("[data-month-pill]").forEach(btn => {
+        btn.classList.toggle("active", parseInt(btn.getAttribute("data-month-pill"), 10) === state.selectedMonth);
+      });
+    }
+  }
+
+  function bindStoryInteractions() {
+    const startBtn = document.getElementById("btn-start-story");
+    if (startBtn) startBtn.addEventListener("click", () => goToChapter(1));
+
+    const revealBtn = document.getElementById("btn-reveal-top1");
+    if (revealBtn) {
+      revealBtn.addEventListener("click", () => {
+        state.revealed = true;
+        const card = document.getElementById("soulmate-reveal-card");
+        if (card) card.classList.add("revealed");
+        fireSparkles(document.getElementById("reveal-confetti-canvas"));
+      });
+    }
+
+    document.querySelectorAll("[data-net-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.networkTab = btn.getAttribute("data-net-tab");
+        state.showAllRanks = false;
+        buildStorySlides();
+      });
+    });
+
+    const toggleRanks = document.getElementById("btn-toggle-ranks");
+    if (toggleRanks) {
+      toggleRanks.addEventListener("click", () => {
+        state.showAllRanks = !state.showAllRanks;
+        buildStorySlides();
+      });
+    }
+
+    document.querySelectorAll("#story-word-cloud [data-word-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedWordIdx = parseInt(btn.getAttribute("data-word-idx"), 10);
+        updateWordInspector("story");
+        updateWordInspector("dash");
+      });
+    });
+
+    document.querySelectorAll("#story-month-pills [data-month-pill]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedMonth = parseInt(btn.getAttribute("data-month-pill"), 10);
+        updateMonthInspector("story");
+        updateMonthInspector("dash");
+      });
+    });
+
+    const openPoster = document.getElementById("btn-open-poster");
+    if (openPoster) openPoster.addEventListener("click", openPosterModal);
+
+    const enterDash = document.getElementById("btn-enter-dashboard");
+    if (enterDash) enterDash.addEventListener("click", () => setMode("dashboard"));
+
+    const replay = document.getElementById("btn-replay-story");
+    if (replay) replay.addEventListener("click", () => goToChapter(0));
+
+    updateClockInspector("story");
+    updateWordInspector("story");
+    updateMonthInspector("story");
+  }
+
+  function updateActiveSlide(animateNumbers = true) {
+    const slides = document.querySelectorAll(".story-slide");
+    slides.forEach((s, idx) => {
+      s.classList.remove("active", "exit-up");
+      if (idx === state.chapter) {
+        s.classList.add("active");
+        s.scrollTop = 0;
+        if (animateNumbers) {
+          s.querySelectorAll("[data-count-to]").forEach(el => {
+            animateCounter(el, parseInt(el.getAttribute("data-count-to"), 10), 850);
+          });
+        }
+      } else if (idx < state.chapter) {
+        s.classList.add("exit-up");
+      }
+    });
+
+    const ambient = document.getElementById("ambient-glow");
+    if (ambient) ambient.style.background = AMBIENTS[state.chapter] || AMBIENTS[0];
+
+    const counter = document.getElementById("chapter-counter");
+    if (counter) counter.textContent = `${String(state.chapter + 1).padStart(2, "0")} / ${String(CHAPTER_COUNT).padStart(2, "0")}`;
+
+    const prevBtn = document.getElementById("btn-prev");
+    const nextBtn = document.getElementById("btn-next");
+    const deskPrev = document.getElementById("desk-prev");
+    const deskNext = document.getElementById("desk-next");
+    if (prevBtn) prevBtn.disabled = state.chapter === 0;
+    if (deskPrev) deskPrev.disabled = state.chapter === 0;
+    if (nextBtn) {
+      nextBtn.disabled = state.chapter === CHAPTER_COUNT - 1;
+      nextBtn.textContent = state.chapter === CHAPTER_COUNT - 1 ? "已到尾页" : "下一章 →";
+    }
+    if (deskNext) deskNext.disabled = state.chapter === CHAPTER_COUNT - 1;
+
+    renderProgressTrack();
+  }
+
+  function goToChapter(idx) {
+    const clamped = Math.max(0, Math.min(CHAPTER_COUNT - 1, idx));
+    if (clamped === state.chapter) return;
+    state.chapter = clamped;
+    updateActiveSlide(true);
+  }
+
+  // ========================================================================
+  // Render Explorer Dashboard Mode
+  // ========================================================================
+  function buildDashboard() {
+    const dash = document.getElementById("dashboard-stage");
+    const ov = data.overview;
+    dash.innerHTML = `
+      <div class="dash-hero">
+        <div>
+          <div class="eyebrow">DATA EXPLORER · ${esc(data.meta.period_label)}</div>
+          <h1 class="chapter-title" style="margin-bottom:4px;">${esc(data.meta.report_title)} · 数据全景</h1>
+          <div class="text-sm text-muted">自由探索你的 2026 完整聊天统计、榜单与词云</div>
+        </div>
+        <button class="cta-start" id="dash-poster-btn" style="width:auto;padding:11px 18px;font-size:13.5px;">保存 9:16 年度海报</button>
+      </div>
+
+      <div class="dash-grid">
+        <!-- KPI Overview -->
+        <div class="card card-accent dash-span-2">
+          <div class="dash-section-title">
+            <span>全年核心指标</span>
+            <span class="text-sm text-amber">${esc(data.persona.archetype_name)}</span>
+          </div>
+          <div class="stat-grid-3" style="margin-bottom:12px;">
+            <div class="mini-stat">
+              <div class="mini-stat-label">总消息数</div>
+              <div class="mini-stat-val">${fmtNum(ov.total_messages)}</div>
+              <div class="mini-stat-sub">发 ${ov.sent_pct}% / 收 ${100 - ov.sent_pct}%</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">${ov.sent_chars > 0 ? "亲手敲下" : "累计字数"}</div>
+              <div class="mini-stat-val">${ov.sent_chars > 0 ? (ov.sent_chars / 10000).toFixed(1) + "万字" : (ov.total_chars / 10000).toFixed(1) + "万字"}</div>
+              <div class="mini-stat-sub">${esc(data.chapters.overview.char_comparison && data.chapters.overview.char_comparison.value_text)}</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">活跃 / 连聊</div>
+              <div class="mini-stat-val">${ov.active_days} 天</div>
+              <div class="mini-stat-sub">最长连聊 ${ov.longest_streak} 天</div>
+            </div>
+          </div>
+          ${renderTypeBreakdownHTML()}
+        </div>
+
+        <!-- 24h Clock -->
+        <div class="card clock-card">
+          <div class="dash-section-title" style="width:100%;">
+            <span>24 小时节律</span>
+            <span class="text-sm text-muted">点击小时查看</span>
+          </div>
+          <svg id="dash-clock-svg" class="clock-svg"></svg>
+          <div class="clock-inspector" id="dash-clock-inspector"></div>
+        </div>
+
+        <!-- 12-Month Trend -->
+        <div class="card">
+          <div class="dash-section-title">
+            <span>12 个月趋势</span>
+            <span class="text-sm text-amber">峰值：${esc(data.time.peak_month.label)}</span>
+          </div>
+          <svg id="dash-month-svg" class="month-chart-svg"></svg>
+          <div class="month-pills" id="dash-month-pills">
+            ${data.time.monthly.map(m => `
+              <button class="month-pill ${m.month === state.selectedMonth ? "active" : ""}" data-month-pill="${m.month}">${m.month}月</button>
+            `).join("")}
+          </div>
+          <div class="month-memory-card" id="dash-month-detail"></div>
+        </div>
+
+        <!-- Top Contacts -->
+        <div class="card">
+          <div class="dash-section-title">
+            <span>私聊好友 Top ${Math.min(15, data.people.top_contacts.length)}</span>
+            <span class="text-sm text-muted">蓝=发 / 橙=收</span>
+          </div>
+          <div class="rank-list">${renderRankRows(data.people.top_contacts, 15)}</div>
+        </div>
+
+        <!-- Top Groups -->
+        <div class="card">
+          <div class="dash-section-title">
+            <span>热聊群聊 Top ${Math.min(10, data.people.top_groups.length)}</span>
+            <span class="text-sm text-muted">文件助手 ${fmtNum(ov.filehelper_messages)} 条</span>
+          </div>
+          <div class="rank-list">${renderRankRows(data.people.top_groups, 10)}</div>
+        </div>
+
+        <!-- Word Cloud -->
+        <div class="card dash-span-2">
+          <div class="dash-section-title">
+            <span>年度高频词云 & 口头禅</span>
+            <span class="text-sm text-amber">笑声 ${fmtNum(data.language.laughter_count)} 次</span>
+          </div>
+          <div class="bubble-cloud" id="dash-word-cloud">
+            ${data.language.keywords.slice(0, 20).map((kw, i) => `
+              <button class="word-bubble tier-${kw.tier} ${i === state.selectedWordIdx ? "selected" : ""}" data-word-idx="${i}">
+                <span>${esc(kw.word)}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="word-detail-box" id="dash-word-detail"></div>
+        </div>
+      </div>
+    `;
+
+    const dashPoster = document.getElementById("dash-poster-btn");
+    if (dashPoster) dashPoster.addEventListener("click", openPosterModal);
+
+    dash.querySelectorAll("#dash-word-cloud [data-word-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedWordIdx = parseInt(btn.getAttribute("data-word-idx"), 10);
+        updateWordInspector("story");
+        updateWordInspector("dash");
+      });
+    });
+
+    dash.querySelectorAll("#dash-month-pills [data-month-pill]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.selectedMonth = parseInt(btn.getAttribute("data-month-pill"), 10);
+        updateMonthInspector("story");
+        updateMonthInspector("dash");
+      });
+    });
+
+    updateClockInspector("dash");
+    updateWordInspector("dash");
+    updateMonthInspector("dash");
+  }
+
+  // ========================================================================
+  // Mode & Privacy Toggle + Poster Modal
+  // ========================================================================
+  function setMode(nextMode) {
+    state.mode = nextMode;
+    document.body.classList.toggle("mode-story", nextMode === "story");
+    document.body.classList.toggle("mode-dashboard", nextMode === "dashboard");
+    const modeBtn = document.getElementById("btn-mode-toggle");
+    if (modeBtn) {
+      modeBtn.querySelector("span").textContent = nextMode === "story" ? "数据全景版" : "故事沉浸版";
+    }
+    if (nextMode === "dashboard") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  function togglePrivacy() {
+    state.privacy = !state.privacy;
+    const btn = document.getElementById("btn-privacy-toggle");
+    if (btn) {
+      btn.classList.toggle("active", state.privacy);
+      btn.querySelector("span").textContent = state.privacy ? "隐私已开" : "隐私模式";
+    }
+    buildStorySlides();
+    buildDashboard();
+  }
+
+  let currentPosterDataUrl = "";
+  function openPosterModal() {
+    const modal = document.getElementById("poster-modal");
+    const canvas = document.getElementById("poster-canvas");
+    if (!modal || !canvas) return;
+    currentPosterDataUrl = renderPosterToCanvas(canvas, data, state.privacy);
+    modal.classList.add("open");
+  }
+
+  function closePosterModal() {
+    const modal = document.getElementById("poster-modal");
+    if (modal) modal.classList.remove("open");
+  }
+
+  function downloadPoster() {
+    if (!currentPosterDataUrl) return;
+    const a = document.createElement("a");
+    a.href = currentPosterDataUrl;
+    a.download = state.privacy ? "2026-chat-wrapped-private.png" : "2026-chat-wrapped-poster.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // ========================================================================
+  // Global Controls: Buttons, Keyboard, Touch Swipe
+  // ========================================================================
+  function initGlobalEvents() {
+    document.getElementById("btn-mode-toggle").addEventListener("click", () => {
+      setMode(state.mode === "story" ? "dashboard" : "story");
+    });
+
+    document.getElementById("btn-privacy-toggle").addEventListener("click", togglePrivacy);
+    document.getElementById("btn-prev").addEventListener("click", () => goToChapter(state.chapter - 1));
+    document.getElementById("btn-next").addEventListener("click", () => goToChapter(state.chapter + 1));
+    document.getElementById("desk-prev").addEventListener("click", () => goToChapter(state.chapter - 1));
+    document.getElementById("desk-next").addEventListener("click", () => goToChapter(state.chapter + 1));
+
+    document.getElementById("btn-close-modal").addEventListener("click", closePosterModal);
+    document.getElementById("btn-download-poster").addEventListener("click", downloadPoster);
+    document.getElementById("poster-modal").addEventListener("click", e => {
+      if (e.target.id === "poster-modal") closePosterModal();
+    });
+
+    // Keyboard navigation
+    window.addEventListener("keydown", e => {
+      if (document.getElementById("poster-modal").classList.contains("open")) {
+        if (e.key === "Escape") closePosterModal();
+        return;
+      }
+      if (state.mode !== "story") return;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ") {
+        e.preventDefault();
+        goToChapter(state.chapter + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        goToChapter(state.chapter - 1);
+      }
+    });
+
+    // Touch swipe navigation on mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const viewport = document.getElementById("story-viewport");
+    if (viewport) {
+      viewport.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      viewport.addEventListener("touchend", e => {
+        if (state.mode !== "story" || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        const activeSlide = document.querySelector(".story-slide.active");
+        const isHorizontal = Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2;
+        if (isHorizontal) {
+          if (dx < 0) goToChapter(state.chapter + 1);
+          else goToChapter(state.chapter - 1);
+          return;
+        }
+        // Vertical swipe only when at scroll boundary
+        if (Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.4 && activeSlide) {
+          const atTop = activeSlide.scrollTop <= 2;
+          const atBottom = activeSlide.scrollTop + activeSlide.clientHeight >= activeSlide.scrollHeight - 4;
+          if (dy < 0 && atBottom) goToChapter(state.chapter + 1);
+          else if (dy > 0 && atTop) goToChapter(state.chapter - 1);
+        }
+      }, { passive: true });
+    }
+  }
+
+  // Boot
+  buildStorySlides();
+  buildDashboard();
+  initGlobalEvents();
+})();
+
+  </script>
+</body>
+</html>
